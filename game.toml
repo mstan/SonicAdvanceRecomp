@@ -1,0 +1,56 @@
+# Sonic Advance (Europe, En/Ja/Fr/De/Es, ASOP, revision 0).
+#
+# The only Sonic Advance ROM a decomp reproduces: SAT-R/sa2's sa1 target
+# (sa1.sha1). Every function seed comes from that decomp through the symbol
+# overlay in symbols/ (tools/decomp/import-symbols.sh, tools/regen.ps1), so
+# static coverage is decomp-driven, not harvested from runtime misses.
+
+[game]
+name = "Sonic Advance"
+short_name = "sonic_advance"
+
+[program]
+name = "Sonic Advance (Europe)"
+id = "ASOP"
+load_address = 0x08000000
+size = 0x00800000
+entry_pc = 0x08000000
+# Evidence-driven roots only: the decomp seeds every function, so the
+# speculative literal sweep would only add noise.
+speculative_literal_harvest = false
+aot_scan_start = 0x08000000
+aot_scan_end = 0x08800000
+static_resume_all = true
+codegen_shards = 64
+
+[identity]
+sha1 = "eb00f101af23d728075ac2117e27ecd8a4b4c3e9"
+md5 = "93a2f28339858e955e4f17060e038bcd"
+
+[bios]
+path = "gbarecomp/bios/gba_bios.bin"
+sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+hle = false
+
+[rom]
+path = "roms/sonic_advance_europe.gba"
+sha1 = "eb00f101af23d728075ac2117e27ecd8a4b4c3e9"
+
+[save]
+# FLASH_V126 signature at ROM 0x007BF554.
+type = "flash512"
+size = 65536
+path = "saves/sonic_advance_europe.sav"
+
+[runtime]
+debug_port = 19895
+window_title = "SonicAdvanceRecomp"
+
+[video]
+screen = "frontlit"
+widescreen = 0
+sharp_filter = true
+affine_filter = true
+
+[audio]
+shadow = false

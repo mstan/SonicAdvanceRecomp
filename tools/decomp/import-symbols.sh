@@ -25,6 +25,13 @@ AGBCC_URL="https://github.com/SAT-R/agbcc"
 EXPECTED_SHA1="eb00f101af23d728075ac2117e27ecd8a4b4c3e9"
 PROGRAM_ID="ASOP"
 PROGRAM_NAME="Sonic Advance (Europe)"
+# Runtime IWRAM code copies, as symbol pairs the importer resolves itself:
+# src/core.c DmaCopy32(3, IntrMain, gIntrMainBuf, ...) and
+# src/lib/m4a/m4a.c CpuCopy32(SoundMainRAM, SoundMainRAM_Buffer, ...).
+CODE_COPY_PAIRS=(
+  "gIntrMainBuf=IntrMain:arm"
+  "SoundMainRAM_Buffer=SoundMainRAM:thumb"
+)
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SANDBOX="${DECOMP_SANDBOX:-$HOME/sa-build/sa2}"
@@ -63,9 +70,17 @@ if [ ! -x "$SANDBOX/tools/agbcc/bin/old_agbcc" ]; then
 fi
 
 # ── 3. build + gate ─────────────────────────────────────────────────
+# sa1 still .incbin's undecompiled data from the retail ROM, so the verified
+# base ROM is an input. Gate it before it can influence the build.
+BASEROM="$REPO/roms/sonic_advance_europe.gba"
+[ -f "$BASEROM" ] || { echo "missing $BASEROM" >&2; exit 1; }
+base="$(sha1sum "$BASEROM" | cut -d' ' -f1)"
+[ "$base" = "$EXPECTED_SHA1" ] || { echo "base ROM sha1 $base != $EXPECTED_SHA1" >&2; exit 1; }
+cp -f "$BASEROM" "$SANDBOX/baserom_sa1.gba"
+
 cd "$SANDBOX"
 say "building sa1"
-nice -n 10 make -j"$J" GAME_NAME=sa1 rom >/dev/null
+nice -n 10 make -j"$J" GAME_NAME=sa1 rom > "$SANDBOX/build_sa1.log" 2>&1 || { tail -30 "$SANDBOX/build_sa1.log" >&2; exit 1; }
 
 got="$(sha1sum sa1.gba | cut -d' ' -f1)"
 if [ "$got" != "$EXPECTED_SHA1" ]; then
@@ -83,7 +98,7 @@ echo "$PINNED" > "$OUT/sa1_decomp_revision.txt"
 
 # ── 4. import ───────────────────────────────────────────────────────
 ccargs=()
-for p in "${CODE_COPY_PAIRS[@]:-}"; do [ -n "$p" ] && ccargs+=(--code-copy-pair "$p"); done
+for p in "${CODE_COPY_PAIRS[@]}"; do ccargs+=(--code-copy-pair "$p"); done
 
 say "importing $PROGRAM_ID"
 python3 "$IMPORTER" \
