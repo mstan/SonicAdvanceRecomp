@@ -54,3 +54,61 @@ affine_filter = true
 
 [audio]
 shadow = false
+
+# ---- Adaptive widescreen (mods/preloaded/.../sonic-advance.enhancement.adaptive-view)
+# Opt-in presentation seams. Each is inert unless the package is active; the
+# decomp source/asm evidence is in src/sa1_extended_view.cpp.
+
+# OAM slot attribution: observe-only entry hooks (callbacks always decline).
+[[mod_function_hook]]
+addr = 0x08004158
+mode = "thumb"
+note = "DisplaySprite: record the sprite's computed screen x for its OAM slots"
+
+[[mod_function_hook]]
+addr = 0x080047FC
+mode = "thumb"
+note = "OamMalloc: attribute each slot to its caller (LR)"
+
+[[mod_function_hook]]
+addr = 0x08004894
+mode = "thumb"
+note = "ProcessOamBuffers: map slots to hardware OAM order before the copy"
+
+[[mod_function_hook]]
+addr = 0x080530CC
+mode = "thumb"
+note = "sub_80530CC: HUD text/icons when called from the stage UI tasks"
+
+# Cull widening by exactly the view margins.
+[[thumb_alu_immediate_override]]
+addr = 0x0800423C
+note = "DisplaySprite: cmp r0,#0 (x + width >= 0) -> -extra_left"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08004242
+note = "DisplaySprite: cmp r1,#240 (x <= DISPLAY_WIDTH) -> 240 + extra_right"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08008402
+note = "Task_RingsMgrMain (magnet): adds r0,#8 ring cull bias -> 8 + extra_left"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08008404
+note = "Task_RingsMgrMain (magnet): movs r1,#128 (<<1 = 256) ring cull span"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08008396
+note = "Task_RingsMgrMain (magnet): adds r0,#240 region loop end -> 240 + extra_right"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0800861A
+note = "Task_RingsMgrMain: adds r0,#8 ring cull bias -> 8 + extra_left"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0800861C
+note = "Task_RingsMgrMain: movs r1,#128 (<<1 = 256) ring cull span"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08008546
+note = "Task_RingsMgrMain: adds r0,#240 region loop end -> 240 + extra_right"

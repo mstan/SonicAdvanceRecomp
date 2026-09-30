@@ -1,0 +1,48 @@
+format_version = 1
+id = "sonic-advance.enhancement.adaptive-view"
+version = "1.0.0"
+name = "Sonic Advance Adaptive Widescreen"
+author = "mstan"
+description = "Reveal more of each stage at the original pixel scale, following the window up to about 50:9. Stage terrain comes from the game's own level data; rings and sprites are drawn across the widened view and the HUD is anchored to the left edge. Menus, special stages and transitions stay native."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "sonic-advance-eu"
+rom_sha1 = "eb00f101af23d728075ac2117e27ecd8a4b4c3e9"
+
+[[feature]]
+id = "adaptive-view"
+name = "Adaptive Widescreen (Experimental)"
+description = "Expand stages from 240x160 (3:2) up to 896x160 (about 50:9). Enemies and items still activate within 128 px of the original screen edge."
+group = "Display"
+default_enabled = false
+
+[[option]]
+feature = "adaptive-view"
+id = "aspect"
+label = "Aspect ratio"
+description = "Fit follows the window or fullscreen aspect ratio. Fixed modes keep their chosen aspect ratio."
+type = "choice"
+default = "fit"
+
+[[option.choice]]
+value = "fit"
+label = "Fit to window"
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+[[option.choice]]
+value = "21:9"
+label = "21:9"
+[[option.choice]]
+value = "32:9"
+label = "32:9"
+[[option.choice]]
+value = "50:9"
+label = "50:9"
+
+[[plugin]]
+feature = "adaptive-view"
+id = "sonic-advance.adaptive-view"

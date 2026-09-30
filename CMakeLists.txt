@@ -43,7 +43,6 @@ file(GLOB GAME_GENERATED_SOURCES CONFIGURE_DEPENDS
 add_executable(SonicAdvanceRecomp
     src/main.cpp
     src/sa1_extended_view.cpp
-    src/mods/sa1_adaptive_view_plugin.cpp
     ${GAME_GENERATED_SOURCES})
 
 # Keep every generated guest shard cheaper to compile than the runtime. The
