@@ -35,3 +35,4 @@ __pycache__/
 # symbols/ASOP_symbols.toml) are tracked. See gbarecomp/docs/SYMBOL_OVERLAY.md.
 symbols/sa1_readelf_*.txt
 symbols/sa1.map
+playtest/

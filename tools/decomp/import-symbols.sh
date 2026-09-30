@@ -31,6 +31,12 @@ PROGRAM_NAME="Sonic Advance (Europe)"
 CODE_COPY_PAIRS=(
   "gIntrMainBuf=IntrMain:arm"
   "SoundMainRAM_Buffer=SoundMainRAM:thumb"
+  # Link cable (multi_sio.c MultiSioInit): CpuCopy32 of the ARM IRQ and
+  # receive-buffer routines. Sio32MultiLoadIntr may later be copied into the
+  # same IRQ buffer; that alternative is byte-verified at runtime instead
+  # (src/sa1_ram_dispatch.h) so the static copy stays unambiguous.
+  "gMultiSioIntrFuncBuf=MultiSioIntr:arm"
+  "gMultiSioRecvFuncBuf=MultiSioRecvBufChange:arm"
 )
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

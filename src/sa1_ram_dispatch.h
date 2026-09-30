@@ -11,6 +11,10 @@
 // stack slot can never enter stale native code.
 #include "runtime_arm.h"
 
+// Sio32MultiLoadIntr is also copied into gMultiSioIntrFuncBuf (sio32_multi_load.c)
+// in place of the statically mapped MultiSioIntr; dispatch it the same way.
+extern "C" void gf_Sio32MultiLoadIntr(void);
+
 extern "C" void gf_ReadFlash1(void);
 extern "C" void gf_ReadFlash_Core(void);
 extern "C" void gf_VerifyFlashSector_Core(void);
@@ -28,6 +32,7 @@ inline bool ram_matches_rom(uint32_t ram_pc, uint32_t rom_pc, uint32_t size) {
 inline int ram_dispatch(uint32_t pc, int thumb) {
     struct Routine { uint32_t rom_pc; uint32_t size; void (*fn)(void); };
     static constexpr Routine kRoutines[] = {
+        {0x08007BCCu, 200u, gf_Sio32MultiLoadIntr},
         {0x080991C0u, 4u,  gf_ReadFlash1},             // ldrb r0,[r0]; bx lr
         {0x08099288u, 34u, gf_ReadFlash_Core},
         {0x08099328u, 46u, gf_VerifyFlashSector_Core},

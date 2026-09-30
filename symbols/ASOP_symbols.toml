@@ -42,6 +42,32 @@ mode = "thumb"
 name = "soundmainram_buffer_entry"
 note = "entry of the SoundMainRAM_Buffer code_copy"
 
+[[code_copy]]
+runtime_start = 0x03004C60
+source_start = 0x0800020C
+size = 0x120
+name = "gMultiSioIntrFuncBuf"
+note = "decomp: MultiSioIntr is copied here at runtime"
+
+[[extra_func]]
+addr = 0x03004C60
+mode = "arm"
+name = "gmultisiointrfuncbuf_entry"
+note = "entry of the gMultiSioIntrFuncBuf code_copy"
+
+[[code_copy]]
+runtime_start = 0x03004F70
+source_start = 0x080001CC
+size = 0x40
+name = "gMultiSioRecvFuncBuf"
+note = "decomp: MultiSioRecvBufChange is copied here at runtime"
+
+[[extra_func]]
+addr = 0x03004F70
+mode = "arm"
+name = "gmultisiorecvfuncbuf_entry"
+note = "entry of the gMultiSioRecvFuncBuf code_copy"
+
 [[data_range]]
 start = 0x0809B670
 end = 0x0809C155
