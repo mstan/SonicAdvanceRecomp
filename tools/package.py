@@ -13,10 +13,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build-dir',type=Path,required=True)
     p.add_argument('--variant',choices=['europe','usa'],default='usa')
+    p.add_argument('--out-dir',type=Path,help='Fresh packaging destination (default: release-stage)')
     a=p.parse_args(); build=a.build_dir.resolve()
     target=META['target']; windows=os.name=='nt'
     name=f'{target}-{a.variant}-{"windows" if windows else "linux"}-x64-v{META["version"]}'
-    out=ROOT/'release-stage'; out.mkdir(exist_ok=True)
+    out=(a.out_dir or ROOT/'release-stage').resolve(); out.mkdir(parents=True,exist_ok=True)
     # Fail on existing staging instead of deleting a user's directory.
     stage=out/name; stage.mkdir()
     exe=target+('.exe' if windows else '')
