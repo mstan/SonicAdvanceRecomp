@@ -61,3 +61,89 @@ addr = 0x0802A286
 addr = 0x0802A562
 [[thumb_alu_immediate_override]]
 addr = 0x0802A6A0
+
+# Adaptive view entity lifecycle: reviewed horizontal operands only.
+[[mod_function_hook]]
+addr = 0x0802BBB0
+mode = "thumb"
+note = "Observe native entity full scan after adaptive resize"
+[[thumb_alu_immediate_override]]
+addr = 0x08007A5E # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x08007A60 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x08007AC0 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x08007AC2 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802B938 # entity manager X right
+[[thumb_alu_immediate_override]]
+addr = 0x0802B946 # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x0802B94C # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x0802B98A # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x0802B98E # entity manager X right
+[[thumb_alu_immediate_override]]
+addr = 0x0802BC08 # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x0802BC0C # entity manager X right
+[[thumb_alu_immediate_override]]
+addr = 0x0802BC1C # preserve Y: native reuses widened X constant minus 80
+[[thumb_alu_immediate_override]]
+addr = 0x0802C180 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C182 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C19C # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C19E # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C1D6 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C1D8 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C204 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C206 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C22C # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802C22E # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802D6D2 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802D6D4 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802F23E # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0802F240 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x08034266 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0803426A # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x08037882 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x08037886 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x080392A8 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x080392AA # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0803FCF2 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0803FCF6 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x080469EE # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x080469F2 # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0805CF9C # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0805CF9E # screen X extent: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0805CFB8 # screen X bias: ?
+[[thumb_alu_immediate_override]]
+addr = 0x0805CFBA # screen X extent: ?

@@ -9,6 +9,7 @@
 #include "runtime.h"
 #include "runtime_arm.h"
 #include "runtime_bus_bridge.h"
+#include "entity_view.h"
 #include <algorithm>
 #include <array>
 #include <cstdio>
@@ -177,6 +178,8 @@ int obj_x(int i, unsigned short a0, unsigned short a1, unsigned short a2, int *o
 }
 int immediate(unsigned pc, unsigned original, unsigned *out) {
     if (enabled && out && (left | right)) {
+        if (entity_view::immediate(pc, original, left, right, out))
+            return 1;
         if (pc == kCullLeft && original == 0) {
             *out = unsigned(-int(left));
             return 1;
@@ -204,6 +207,8 @@ int immediate(unsigned pc, unsigned original, unsigned *out) {
     return prev_imm ? prev_imm(pc, original, out) : 0;
 }
 int read_override(unsigned pc, unsigned address, unsigned width, unsigned original, unsigned *out) {
+    if (enabled && entity_view::rescan_read(pc, address, width, out))
+        return 1;
     if (enabled && out && width == 4 && address == kCamera && left &&
         (pc == kRingLoads[0] || pc == kRingLoads[1])) {
         *out = unsigned(std::max(0, static_cast<int>(original) - int(left)));
@@ -354,6 +359,7 @@ void install_view(unsigned l, unsigned r) {
     gba::g_ws_pillarbox = 1;
 }
 void reset_view() {
+    entity_view::reset();
     enabled = ready = false;
     slots = {};
     pending = {};
@@ -379,6 +385,7 @@ void reset_view() {
 void update_view(const gbarecomp::ExtendedViewFrameInfo *f) {
     if (!enabled || !f)
         return;
+    entity_view::update(f->extra_left, f->extra_right, f->frame_count);
     left = f->extra_left;
     right = f->extra_right;
     install_view(left, right);
@@ -415,7 +422,15 @@ void update_view(const gbarecomp::ExtendedViewFrameInfo *f) {
                      layers[1].kind, layers[2].kind, layers[3].kind);
 }
 } // namespace advance
+namespace {
+int advance_entities_scanned(unsigned, int, ArmCpuState*) {
+    entity_view::scanned();
+    return 0;
+}
+}
 GBA_MOD_CONSTRUCTOR(register_advance_view) {
+    gba_mod_register_function_entry_plugin(advance::kHook, entity_view::kSpawn, 1,
+                                           advance_entities_scanned);
     gba_mod_register_function_entry_plugin(advance::kHook, advance::kDisplay, 1, advance::display);
     gba_mod_register_function_entry_plugin(advance::kHook, advance::kMalloc, 1,
                                            advance::malloc_entry);

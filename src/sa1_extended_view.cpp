@@ -30,10 +30,9 @@
 // HUD. The stage HUD (sub_80530CC called from Task_StageUIMain/sub_8053BAC)
 // is anchored to the left edge of the widened view.
 //
-// Entities still spawn/despawn inside the game's own window, camera -128 ..
-// camera +368 (entities_manager.c, IS_OUT_OF_CAM_RANGE), so enemies and items
-// appear up to 128 px beyond the native edges; farther margins show terrain
-// and rings.
+// Entity activation/removal uses the exact reviewed horizontal operands in
+// entity_view_sites.inc. Native full scans, motion strips and object tasks
+// execute with matching wider bounds; resizing also requests a native rescan.
 
 #include "sa1_extended_view.h"
 
@@ -51,6 +50,7 @@
 #include "runtime.h"
 #include "runtime_arm.h"
 #include "runtime_bus_bridge.h"
+#include "entity_view.h"
 
 extern "C" unsigned g_ws_extra_left;
 extern "C" unsigned g_ws_extra_right;
@@ -333,6 +333,7 @@ int obj_attr_x(int index, std::uint16_t a0, std::uint16_t a1, std::uint16_t a2, 
 int immediate_override(std::uint32_t pc, std::uint32_t original, std::uint32_t* out) {
     if (g_enabled && out && (g_extra_left | g_extra_right)) {
         const std::uint32_t l = g_extra_left, r = g_extra_right;
+        if (entity_view::immediate(pc, original, l, r, out)) return 1;
         if (pc == kSpriteCullLeft && original == 0u) { *out = static_cast<std::uint32_t>(-static_cast<int>(l)); return 1; }
         if (pc == kSpriteCullRight && original == 240u) { *out = 240u + r; return 1; }
         for (int i = 0; i < 2; ++i) {
@@ -346,6 +347,7 @@ int immediate_override(std::uint32_t pc, std::uint32_t original, std::uint32_t* 
 
 int read_override(std::uint32_t pc, std::uint32_t address, std::uint32_t width,
                   std::uint32_t original, std::uint32_t* out) {
+    if (g_enabled && entity_view::rescan_read(pc, address, width, out)) return 1;
     if (g_enabled && out && width == 2u && address == kCamera && g_extra_left != 0 &&
         (pc == kRingRegionStartLoad[0] || pc == kRingRegionStartLoad[1])) {
         // The rings draw loop starts at region (camX >> 8); start it at the
@@ -521,6 +523,7 @@ void install_extended_view(std::uint32_t extra_left, std::uint32_t extra_right) 
 }
 
 void reset_extended_view() {
+    entity_view::reset();
     g_enabled = false;
     g_ready = false;
     set_hooks_enabled(false);
@@ -544,6 +547,7 @@ void reset_extended_view() {
 
 void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
     if (!g_enabled || !frame) return;
+    entity_view::update(frame->extra_left, frame->extra_right, frame->frame_count);
     g_extra_left = frame->extra_left;
     g_extra_right = frame->extra_right;
     if (frame->extra_left == 0 && frame->extra_right == 0) { g_ready = false; return; }
@@ -596,7 +600,15 @@ void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
 
 }  // namespace sa1
 
+namespace {
+int sa1_entities_scanned(std::uint32_t, int, ArmCpuState*) {
+    entity_view::scanned();
+    return 0;
+}
+}
+
 GBA_MOD_CONSTRUCTOR(sa1_register_extended_view_hooks) {
+    gba_mod_register_function_entry_plugin(sa1::kHookId, entity_view::kSpawn, 1, sa1_entities_scanned);
     gba_mod_register_function_entry_plugin(sa1::kHookId, sa1::kDisplaySprite, 1, sa1::on_display_sprite);
     gba_mod_register_function_entry_plugin(sa1::kHookId, sa1::kHudText, 1, sa1::on_hud_text);
     gba_mod_register_function_entry_plugin(sa1::kHookId, sa1::kOamMalloc, 1, sa1::on_oam_malloc);

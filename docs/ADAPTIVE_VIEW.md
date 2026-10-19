@@ -41,7 +41,28 @@ adaptive window changes and retained rendered frames. Completed stage/boss
 coverage evidence is retained separately; it does not imply every mechanic,
 alternate route, special stage or exit has passed.
 
-Entity activation/destruction still needs human review at very wide aspects.
-In particular, Sonic Advance 1's pre-existing native entity activation window
-extends 128 pixels beyond the original screen; widening that window remains
-tracked separately. Terrain and ring extension can reach farther.
+Entity activation and removal follow the adaptive horizontal view. The original
+manager scans a rectangle extending 128 pixels past each native edge, then
+scans newly exposed strips as the camera moves. The adapter widens both the
+rectangle/strips and the compiled object removal checks by the current left
+and right margins. A resize or rewind requests the manager's native full scan,
+including when the camera is stationary. Native map initialization markers,
+item collection and enemy defeat remain intact.
+
+The exact ROM operands are listed in `src/entity_view_sites.inc`, together with
+their original opcodes. Some bounds use a doubled immediate; their preload
+buffer rounds outward by at most one pixel at odd widths. Vertical bounds are
+preserved, including SA3's reused X/Y constant. An unused SA2 particle API with
+no callers is excluded; no discovery seeds are added for the mod.
+
+Build the portable guard/rescan tests with `cmake -S tests -B build-entity-tests`,
+then build that directory and run CTest there. `tools/verify_entity_view.py`
+checks a private matching ROM against every listed opcode and hook declaration,
+and executes representative original Thumb bounds using the compiled test
+probe's actual override values. Those development checks require Unicorn;
+the production game has no such dependency. Live task/visibility checks and
+their exact build hashes are retained with the private validation evidence.
+
+Broad gameplay QA at extreme aspects remains human-deferred. These bounds do
+not promise that every scripted encounter, boss arena or timed object behaves
+ideally when visible earlier than on the original screen.
