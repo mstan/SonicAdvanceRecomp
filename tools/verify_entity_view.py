@@ -24,6 +24,13 @@ PROFILES = {
 }
 
 
+# Keep the development validator bound to this standalone repository too.
+_title = json.loads((Path(__file__).resolve().parents[1] / 'release.json').read_text())['title']
+PROFILES = {name: value for name, value in PROFILES.items() if name.startswith(f'sa{_title}-')}
+if _title != 1:
+    PROFILES = {name: (value[0], 'game.toml', *value[2:]) for name, value in PROFILES.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', choices=PROFILES, required=True)

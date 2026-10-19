@@ -1,14 +1,4 @@
-# Sonic Advance family adaptive view
-
-Each title builds a separate executable. `SONIC_ADVANCE_TITLE` defaults to 1;
-`SA1_USA_ROM` defaults to OFF, preserving the existing Europe build and renderer.
-
-| Build | ROM code | Revision | SHA-1 |
-|---|---|---|---|
-| Sonic Advance Europe | ASOP | 0 | `eb00f101af23d728075ac2117e27ecd8a4b4c3e9` |
-| Sonic Advance USA | ASOE | 0 | `d842afa7dd1e84de08addb94a51506f1bcafd551` |
-| Sonic Advance 2 USA | A2NE | 0 | `7bcd6a07af7c894746fa28073fe0c0e34408022d` |
-| Sonic Advance 3 USA | B3SE | 0 | `30db467effa5014806d42db57e2299398a51355b` |
+# Sonic Advance adaptive view
 
 The game-owned mod appears in recomp-ui's Mods tab. Enable Adaptive Widescreen
 and choose **Fit to screen**. Fit follows the drawable aspect ratio, from the

@@ -19,7 +19,7 @@ rom_sha1 = "d842afa7dd1e84de08addb94a51506f1bcafd551"
 [[feature]]
 id = "adaptive-view"
 name = "Adaptive Widescreen (Experimental)"
-description = "Expand stages from 240x160 (3:2) up to 896x160 (about 50:9). Enemies and items still activate within 128 px of the original screen edge."
+description = "Expand stages from 240x160 (3:2) up to 896x160 (about 50:9). Native enemy and item activation/removal follows the expanded horizontal view, including resize and rewind rescans."
 group = "Display"
 default_enabled = false
 

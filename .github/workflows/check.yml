@@ -1,0 +1,13 @@
+name: Standalone source checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile tools/build.py tools/package.py
+      - run: cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-tests --parallel 4
+      - run: ctest --test-dir build-tests --output-on-failure
