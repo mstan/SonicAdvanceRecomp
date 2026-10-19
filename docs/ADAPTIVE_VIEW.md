@@ -21,7 +21,9 @@ No generated code is edited to implement the renderer.
 
 Sonic Advance 1 anchors the expanded view inside the authored stage boundaries,
 moving the original screen's position smoothly near either edge. Terrain,
-sprites, rings and the HUD share that origin. The Moon keeps its looping view;
+sprites, rings and the HUD share that origin. Wrapped background scenery keeps
+its centered sampling origin and native raster scroll, so it does not drift
+while the terrain anchor settles at stage start. The Moon keeps its looping view;
 stages narrower than the selected view retain the native fallback. Both the
 ordinary and magnetic ring loops scan every region intersecting the view.
 

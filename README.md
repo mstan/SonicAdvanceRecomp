@@ -6,6 +6,9 @@ A standalone native PC recompilation of **Sonic Advance**, built with
 real stage content at the original pixel scale and follows your window with
 **Fit to screen**. Enemies and items activate throughout the expanded view.
 
+**Status: functioning WIP.** This is suitable for continued playtesting;
+comprehensive gameplay QA is still outstanding.
+
 ![Sonic Advance running in adaptive widescreen](docs/screenshots/widescreen.png)
 
 ![Sonic Advance items and terrain in the widescreen margins](docs/screenshots/widescreen-items.png)
@@ -45,6 +48,28 @@ See the [Mods guide](docs/MODS.md) for the launcher controls.
 Menus, transitions and unsupported video modes can retain the original view.
 See [adaptive view details and QA limits](docs/ADAPTIVE_VIEW.md). Focused native
 coverage and margin checks have passed; wider gameplay QA is deferred to humans.
+
+## Validation and remaining work
+
+Windows and Linux builds, strict native boots with the real recompiled BIOS,
+adaptive aspect changes and focused margin checks have passed. Sonic Advance's
+stage-edge anchoring and ordinary rings have also received owner playtesting.
+The stage-start background alignment has a focused regression check.
+
+Still unvalidated or incomplete:
+
+- Full playthroughs with every character, alternate route and exit. Stage-entry
+  and cheat/warp coverage establish native execution, rather than complete
+  validation of collision, checkpoints, death/retry, bosses or progression.
+- Complete special/bonus-stage, scripted encounter, transition and extreme-aspect
+  presentation checks. Menus and unsupported modes can retain the native view;
+  views wider than an authored stage use the native fallback. The Moon retains
+  its looping presentation.
+- End-to-end save-state/rewind and netplay testing across every stage and aspect,
+  and broad controller, Linux distribution and graphics-driver testing.
+
+Only the Europe and USA ROMs listed in [baserom.md](baserom.md) are supported.
+Further widescreen edge cases may remain; see [adaptive view details](docs/ADAPTIVE_VIEW.md).
 
 ## Controls
 
