@@ -51,6 +51,7 @@
 #include "runtime_arm.h"
 #include "runtime_bus_bridge.h"
 #include "entity_view.h"
+#include "stage_view.h"
 
 extern "C" unsigned g_ws_extra_left;
 extern "C" unsigned g_ws_extra_right;
@@ -114,7 +115,9 @@ constexpr std::uint32_t kSpriteCullLeft = 0x0800423Cu;     // cmp r0,#0   (x+w >
 constexpr std::uint32_t kSpriteCullRight = 0x08004242u;    // cmp r1,#240 (x <= 240)
 constexpr std::uint32_t kRingCullBias[2] = {0x08008402u, 0x0800861Au};  // adds r0,#8
 constexpr std::uint32_t kRingCullSpan[2] = {0x08008404u, 0x0800861Cu};  // movs r1,#128 (<<1)
-constexpr std::uint32_t kRingRegionEnd[2] = {0x08008396u, 0x08008546u}; // adds r0,#240
+// The first two checks belong to the magnetic-ring branch. Ordinary rings
+// use a separate loop backedge, shared by its initial and subsequent regions.
+constexpr std::uint32_t kRingRegionEnd[3] = {0x08008396u, 0x08008546u, 0x08008714u}; // adds r0,#240
 constexpr std::uint32_t kRingRegionStartLoad[2] = {0x08008382u, 0x080085C0u}; // ldrh camX
 
 constexpr const char* kPackage = "sonic-advance.enhancement.adaptive-view";
@@ -339,8 +342,9 @@ int immediate_override(std::uint32_t pc, std::uint32_t original, std::uint32_t* 
         for (int i = 0; i < 2; ++i) {
             if (pc == kRingCullBias[i] && original == 8u) { *out = 8u + l; return 1; }
             if (pc == kRingCullSpan[i] && original == 128u) { *out = (256u + l + r + 1u) / 2u; return 1; }
-            if (pc == kRingRegionEnd[i] && original == 240u) { *out = 240u + r; return 1; }
         }
+        for (const auto site : kRingRegionEnd)
+            if (pc == site && original == 240u) { *out = 240u + r; return 1; }
     }
     return g_prev_imm ? g_prev_imm(pc, original, out) : 0;
 }
@@ -526,6 +530,7 @@ void reset_extended_view() {
     entity_view::reset();
     g_enabled = false;
     g_ready = false;
+    gba::g_ws_native_view_left = -1;
     set_hooks_enabled(false);
     g_slots.fill(Slot{});
     g_pending.fill(HwObj{});
@@ -547,10 +552,14 @@ void reset_extended_view() {
 
 void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
     if (!g_enabled || !frame) return;
-    entity_view::update(frame->extra_left, frame->extra_right, frame->frame_count);
     g_extra_left = frame->extra_left;
     g_extra_right = frame->extra_right;
-    if (frame->extra_left == 0 && frame->extra_right == 0) { g_ready = false; return; }
+    gba::g_ws_native_view_left = -1;
+    if (frame->extra_left == 0 && frame->extra_right == 0) {
+        entity_view::update(0, 0, frame->frame_count);
+        g_ready = false;
+        return;
+    }
     install_providers();
     gba::GbaBus* bus = gbarecomp::active_bus();
     if (!bus || !frame->io) return;
@@ -583,6 +592,21 @@ void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
         if (g_level == kLevelTheMoon) { L.wrap_x0 = kMoonWrapX0; L.wrap_w = kMoonWrapW; }
     }
     ready = ready && stage_layer;
+    // Collision.pxWidth is the authored stage edge (u16 in SA1), not a
+    // temporary boss/transition lock on the original gameplay camera. The
+    // Moon deliberately wraps its world and retains its centered viewport.
+    if (ready && g_level != kLevelTheMoon) {
+        const auto anchored = stage_view::anchor(
+            static_cast<std::int16_t>(rd16(*bus, kCamera)),
+            rd16(*bus, coll + 0x1Cu), frame->view_width);
+        ready = anchored.valid;
+        if (ready) {
+            gba::g_ws_native_view_left = static_cast<int>(anchored.left);
+            g_extra_left = anchored.left;
+            g_extra_right = anchored.right;
+        }
+    }
+    entity_view::update(g_extra_left, g_extra_right, frame->frame_count);
     g_bg3_span = bg3_panorama_width(g_level, io16(io, 0x0Eu));
     const bool was_ready = g_ready;
     g_ready = ready;

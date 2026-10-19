@@ -19,6 +19,12 @@ beyond the hardware's 9-bit X coordinate. HUD attribution uses actual USA
 call sites. Ring loops and sprite clipping expand with the selected margins.
 No generated code is edited to implement the renderer.
 
+Sonic Advance 1 anchors the expanded view inside the authored stage boundaries,
+moving the original screen's position smoothly near either edge. Terrain,
+sprites, rings and the HUD share that origin. The Moon keeps its looping view;
+stages narrower than the selected view retain the native fallback. Both the
+ordinary and magnetic ring loops scan every region intersecting the view.
+
 All three USA configurations use general recompiler discovery, without
 transplanting Europe function seeds. The BIOS is recompiled and dispatched.
 ROMs and BIOS images are private inputs and are never packaged.
