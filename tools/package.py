@@ -64,6 +64,7 @@ def main():
 
 def tool(name,expected):
     cache=Path(os.environ.get('XDG_CACHE_HOME',Path.home()/'.cache'))/'recomp-appimage-tools'
+    cache=cache/expected[:12]
     cache.mkdir(parents=True,exist_ok=True)
     dest=cache/name
     if not dest.exists():
@@ -82,7 +83,7 @@ def appimage(stage,prefix):
     desktop=app/(target+'.desktop')
     desktop.write_text(f'[Desktop Entry]\nType=Application\nName={META["name"]} Recompiled\nExec={target}\nIcon={target}\nCategories=Game;\nTerminal=false\n')
     env=dict(os.environ,APPIMAGE_EXTRACT_AND_RUN='1',ARCH='x86_64',NO_STRIP='1')
-    deploy=tool('linuxdeploy-x86_64.AppImage','36a2d7e274d12e1050d0e9ecfe11d339ed54720b2bec464c286d53f8b07f5c62')
+    deploy=tool('linuxdeploy-x86_64.AppImage','8aea8da0f7f7039d2a2cecb14657d752a222a5e1d3825caeef186c82f751cdd1')
     run(deploy,'--appdir',app,'--executable',usr/target,'--desktop-file',desktop,'--icon-file',icon,env=env)
     # Same writable per-title home policy as the existing Mega Man Zero releases.
     # Symlink invocation keeps argv[0] at the writable home; settings never land
@@ -104,7 +105,7 @@ cd "$DATA"
 exec "$DATA/'''+target+'''" "$@"
 ''')
     apprun.chmod(0o755)
-    pack=tool('appimagetool-x86_64.AppImage','a6d71e2b6cd66f8e8d16c37ad164658985e0cf5fcaa950c90a482890cb9d13e0')
+    pack=tool('appimagetool-x86_64.AppImage','95cbe7cce9717fce90c484e34052ee7c7f1d7635b33c12525b4776826a7d29b6')
     run(pack,'--no-appstream','--mksquashfs-opt','-processors','--mksquashfs-opt','4',app,str(prefix)+'.AppImage',env=env)
     result=Path(str(prefix)+'.AppImage')
     result.chmod(0o755)
