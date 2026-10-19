@@ -1,0 +1,63 @@
+[game]
+name = "Sonic Advance 2 (USA)"
+short_name = "sonic_advance_2_usa"
+[program]
+name = "Sonic Advance 2 (USA)"
+id = "A2NE"
+load_address = 0x08000000
+size = 0x01000000
+entry_pc = 0x08000000
+aot_scan_start = 0x08000000
+aot_scan_end = 0x09000000
+static_resume_all = true
+codegen_shards = 64
+[identity]
+sha1 = "7bcd6a07af7c894746fa28073fe0c0e34408022d"
+md5 = "3fb865c5f142a8fc1f82105bfc6b8935"
+[bios]
+path = "gbarecomp/bios/gba_bios.bin"
+sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+hle = false
+[rom]
+path = "roms/sonic_advance_2_usa.gba"
+sha1 = "7bcd6a07af7c894746fa28073fe0c0e34408022d"
+[save]
+type = "flash512"
+size = 65536
+path = "saves/sonic_advance_2_usa.sav"
+[runtime]
+debug_port = 19902
+window_title = "Sonic Advance 2 Recomp"
+[video]
+screen = "frontlit"
+sharp_filter = true
+affine_filter = true
+[[mod_function_hook]]
+addr = 0x080051E8
+mode = "thumb"
+[[mod_function_hook]]
+addr = 0x080058B4
+mode = "thumb"
+[[mod_function_hook]]
+addr = 0x0800594C
+mode = "thumb"
+[[thumb_alu_immediate_override]]
+addr = 0x080052CC
+[[thumb_alu_immediate_override]]
+addr = 0x080052D2
+[[thumb_alu_immediate_override]]
+addr = 0x0800852E
+[[thumb_alu_immediate_override]]
+addr = 0x08008530
+[[thumb_alu_immediate_override]]
+addr = 0x0800872E
+[[thumb_alu_immediate_override]]
+addr = 0x08008730
+[[thumb_alu_immediate_override]]
+addr = 0x080084C4
+[[thumb_alu_immediate_override]]
+addr = 0x0800865C
+[[thumb_alu_immediate_override]]
+addr = 0x080086D8
+[[thumb_alu_immediate_override]]
+addr = 0x0800881E

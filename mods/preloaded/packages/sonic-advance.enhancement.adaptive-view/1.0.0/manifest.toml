@@ -12,6 +12,10 @@ save_compatibility = "shared"
 game_id = "sonic-advance-eu"
 rom_sha1 = "eb00f101af23d728075ac2117e27ecd8a4b4c3e9"
 
+[[target]]
+game_id = "sonic-advance-us"
+rom_sha1 = "d842afa7dd1e84de08addb94a51506f1bcafd551"
+
 [[feature]]
 id = "adaptive-view"
 name = "Adaptive Widescreen (Experimental)"
@@ -29,7 +33,7 @@ default = "fit"
 
 [[option.choice]]
 value = "fit"
-label = "Fit to window"
+label = "Fit to screen"
 [[option.choice]]
 value = "16:9"
 label = "16:9"

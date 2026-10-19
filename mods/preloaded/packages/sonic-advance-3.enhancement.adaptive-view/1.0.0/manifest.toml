@@ -1,0 +1,41 @@
+format_version = 1
+id = "sonic-advance-3.enhancement.adaptive-view"
+version = "1.0.0"
+name = "Sonic Advance 3 Adaptive Widescreen"
+author = "mstan"
+description = "Reveal real stage terrain at the original pixel scale and follow the window or fullscreen aspect ratio."
+license = "PolyForm-Noncommercial-1.0.0"
+resolver = "declarative"
+save_compatibility = "shared"
+[[target]]
+game_id = "sonic-advance-3-us"
+rom_sha1 = "30db467effa5014806d42db57e2299398a51355b"
+[[feature]]
+id = "adaptive-view"
+name = "Adaptive Widescreen (Experimental)"
+group = "Display"
+default_enabled = false
+[[option]]
+feature = "adaptive-view"
+id = "aspect"
+label = "Aspect ratio"
+type = "choice"
+default = "fit"
+[[option.choice]]
+value = "fit"
+label = "Fit to screen"
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+[[option.choice]]
+value = "21:9"
+label = "21:9"
+[[option.choice]]
+value = "32:9"
+label = "32:9"
+[[option.choice]]
+value = "50:9"
+label = "50:9"
+[[plugin]]
+feature = "adaptive-view"
+id = "sonic-advance-3.adaptive-view"

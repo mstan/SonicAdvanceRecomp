@@ -94,9 +94,17 @@ constexpr std::uint32_t kBackgroundFlag20 = 0x20u;          // level-map streami
 constexpr std::uint32_t kDisplaySprite = 0x08004158u, kDisplaySpriteEnd = 0x08004453u;
 constexpr std::uint32_t kOamMalloc = 0x080047FCu;
 constexpr std::uint32_t kProcessOamBuffers = 0x08004894u;
+#if defined(SA1_USA_ROM)
+// ASOE's independently verified HUD bodies. Graphics/ring seam instructions
+// and RAM layout agree with ASOP; relocated ROM literals/calls stay native.
+constexpr std::uint32_t kHudText = 0x08053098u, kHudTextEnd = 0x080531E7u;
+constexpr std::uint32_t kStageUi = 0x080536B0u, kStageUiEnd = 0x08053887u;
+constexpr std::uint32_t kStageUi2 = 0x08053B78u, kStageUi2End = 0x08053CE3u;
+#else
 constexpr std::uint32_t kHudText = 0x080530CCu, kHudTextEnd = 0x0805321Bu;   // sub_80530CC
 constexpr std::uint32_t kStageUi = 0x080536E4u, kStageUiEnd = 0x080538BBu;   // Task_StageUIMain
 constexpr std::uint32_t kStageUi2 = 0x08053BACu, kStageUi2End = 0x08053D17u; // sub_8053BAC
+#endif
 // Rings copy sites: return addresses of their OamMalloc calls.
 constexpr std::uint32_t kRingCopyMagnetLr = 0x080084C0u;   // rx in R10
 constexpr std::uint32_t kRingCopyLr = 0x08008696u;         // rx in R9

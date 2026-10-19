@@ -1,9 +1,25 @@
 cmake_minimum_required(VERSION 3.20)
-project(SonicAdvanceRecomp VERSION 0.0.1 LANGUAGES C CXX)
+project(SonicAdvanceRecomp VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(SONIC_ADVANCE_TITLE "1" CACHE STRING "Standalone Sonic Advance title: 1, 2 or 3")
+set_property(CACHE SONIC_ADVANCE_TITLE PROPERTY STRINGS 1 2 3)
+if(SONIC_ADVANCE_TITLE MATCHES "^[23]$")
+    include(cmake/advance_standalone.cmake)
+    return()
+elseif(NOT SONIC_ADVANCE_TITLE STREQUAL "1")
+    message(FATAL_ERROR "SONIC_ADVANCE_TITLE must be 1, 2 or 3")
+endif()
+option(SA1_USA_ROM "Build Sonic Advance (USA); Europe remains the default" OFF)
+if(SA1_USA_ROM)
+    set(SA1_GAME_CONFIG "game-usa.toml")
+    set(SA1_GENERATED_DEFAULT "${CMAKE_CURRENT_SOURCE_DIR}/generated/usa")
+else()
+    set(SA1_GAME_CONFIG "game.toml")
+    set(SA1_GENERATED_DEFAULT "${CMAKE_CURRENT_SOURCE_DIR}/generated")
+endif()
 if(ANDROID)
     set(_netplay_default OFF)
 else()
@@ -29,7 +45,7 @@ if(NOT EXISTS "${GBARECOMP_ROOT}/CMakeLists.txt")
 endif()
 
 add_subdirectory("${GBARECOMP_ROOT}" gbarecomp_build EXCLUDE_FROM_ALL)
-set(GBA_GAME_GENERATED_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/generated" CACHE PATH
+set(GBA_GAME_GENERATED_ROOT "${SA1_GENERATED_DEFAULT}" CACHE PATH
     "Generated native corpus (may point at an independent qualification build)")
 if(EXISTS "${GBA_GAME_GENERATED_ROOT}/recompiled.cpp")
     message(FATAL_ERROR
@@ -73,7 +89,10 @@ target_link_libraries(SonicAdvanceRecomp PRIVATE
 target_compile_definitions(SonicAdvanceRecomp PRIVATE
     GBARECOMP_DEFAULT_DEBUG_PORT=19895
     GBARECOMP_WINDOW_TITLE="SonicAdvanceRecomp"
-    GBARECOMP_DEFAULT_GAME_CONFIG="game.toml")
+    GBARECOMP_DEFAULT_GAME_CONFIG="${SA1_GAME_CONFIG}")
+if(SA1_USA_ROM)
+    target_compile_definitions(SonicAdvanceRecomp PRIVATE SA1_USA_ROM=1)
+endif()
 if(GBARECOMP_NETPLAY)
     target_link_libraries(SonicAdvanceRecomp PRIVATE gbarecomp_netplay)
     gbarecomp_target_netplay_identity(SonicAdvanceRecomp "${CMAKE_CURRENT_SOURCE_DIR}" "${GBA_GAME_GENERATED_ROOT}")
