@@ -54,7 +54,8 @@ coverage and margin checks have passed; wider gameplay QA is deferred to humans.
 Windows and Linux builds, strict native boots with the real recompiled BIOS,
 adaptive aspect changes and focused margin checks have passed. Sonic Advance's
 stage-edge anchoring and ordinary rings have also received owner playtesting.
-The stage-start background alignment has a focused regression check.
+The latest stage-start background regression was replayed on USA; a fresh
+Europe visual pass remains outstanding.
 
 Still unvalidated or incomplete:
 
