@@ -1,4 +1,6 @@
-# Launcher box art
+# Sonic Advance launcher art
 
-`boxart.tga` is a 512x512 launcher image built from this recompilation's own
-title-screen capture (2x nearest-neighbour), used solely to identify the game.
+`boxart.tga` is the matching Sonic Advance cover used by recomp-ui, converted without
+stretching from `boxart.png`. Source: [Libretro thumbnails](https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Game_Boy_Advance/master/Named_Boxarts/Sonic%20Advance%20%28USA%29%20%28En%2CJa%29.png).
+Artwork belongs to its respective copyright holders; it identifies the game.
+Gameplay images in `docs/screenshots` are actual captures of this recompilation.

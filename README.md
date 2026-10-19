@@ -1,17 +1,48 @@
-# Sonic Advance Recomp
+# Sonic Advance Recompiled
 
-> **Experimental preview.** A static recompilation of **Sonic Advance** built
-> on [gbarecomp](https://github.com/mstan/gbarecomp).
+A standalone native PC recompilation of **Sonic Advance**, built with
+[gbarecomp](https://github.com/mstan/gbarecomp) and
+[recomp-ui](https://github.com/mstan/recomp-ui). Adaptive widescreen reveals
+real stage content at the original pixel scale and follows your window with
+**Fit to screen**. Enemies and items activate throughout the expanded view.
 
-Standalone static recompilations of **Sonic Advance (Europe/USA)** and
-**Sonic Advance 2/3 (USA)**, with recomp-ui and an
-optional Adaptive Widescreen mod that fits the view to the window — up to about
-50:9 — instead of stretching the original 240×160 image.
+![Sonic Advance running in adaptive widescreen](docs/screenshots/widescreen.png)
 
-The game ROM and Nintendo GBA BIOS are **not included**. You must provide your
-own legally obtained dumps. The exact supported revisions are listed in
-[`docs/ADAPTIVE_VIEW.md`](docs/ADAPTIVE_VIEW.md). Each title has its own executable,
-ROM identity and save path.
+![Sonic Advance items and terrain in the widescreen margins](docs/screenshots/widescreen-items.png)
+
+These are actual captures of this recompilation. This repository builds only
+Sonic Advance. The other games have their own private repositories:
+[Sonic Advance](https://github.com/mstan/SonicAdvanceRecomp),
+[Sonic Advance 2](https://github.com/mstan/SonicAdvance2Recomp), and
+[Sonic Advance 3](https://github.com/mstan/SonicAdvance3Recomp).
+
+## Getting started
+
+1. Extract the Windows ZIP, or make the Linux AppImage executable and open it.
+2. Select your own matching Sonic Advance ROM and retail GBA BIOS in recomp-ui.
+   See [supported ROMs and BIOS](baserom.md) for exact hashes.
+3. Open **Mods → Display → Adaptive Widescreen** and enable it. Set
+   **Aspect ratio → Fit to screen**. Fixed widescreen presets are also available.
+4. Configure your controller or keyboard in **Controls**, then choose **Play**.
+
+Each download includes this game's cover art, the shared recomp-ui launcher,
+and its own Mods catalog. ROMs, BIOS images and saves are never included.
+The enhancement is optional; private owner review copies have Fit pre-enabled.
+
+## Features
+
+| Feature | Behavior |
+|---|---|
+| Adaptive widescreen | Fits window/fullscreen changes, up to 896 logical pixels wide |
+| Native margin content | Stage terrain, sprites, rings and HUD placement follow the expanded view |
+| Entity lifecycle | Native spawn strips, removal bounds and resize/rewind rescans follow the view |
+| recomp-ui | ROM/BIOS verification, own cover art, Mods, display and control settings |
+| Save states and rewind | Shared rb-engine integration; cartridge saves stay title-specific |
+| Native execution | Statically recompiled game and real BIOS; focused tests report zero interpreter misses |
+
+Menus, transitions and unsupported video modes can retain the original view.
+See [adaptive view details and QA limits](docs/ADAPTIVE_VIEW.md). Focused native
+coverage and margin checks have passed; wider gameplay QA is deferred to humans.
 
 ## Controls
 
@@ -19,62 +50,71 @@ ROM identity and save path.
 |---|---|
 | D-Pad | Arrow keys |
 | A / B | X / Z |
-| Start | Enter |
-| Select | Right Shift |
+| Start / Select | Enter / Right Shift |
 | L / R | C / V |
 
-Use **Shift+F1-F9** to save a state and **F1-F9** to load one.
+Use **Shift+F1–F9** to save a state and **F1–F9** to load one.
+Controls and hotkeys can be remapped in recomp-ui.
 
-## Building from source
+## Build Windows and Linux
 
-Windows development requires CMake, Ninja, MSYS2 MinGW64, and SDL2:
+Initialize the pinned engine and UI, including their nested submodules:
 
-```powershell
-git clone --recurse-submodules https://github.com/mstan/SonicAdvanceRecomp.git
+```sh
+git clone --recurse-submodules git@github.com:mstan/SonicAdvanceRecomp.git
 cd SonicAdvanceRecomp
-
-cmake -S gbarecomp -B gbarecomp/build -G Ninja
-cmake --build gbarecomp/build --target gba_recompile
-powershell -File tools/regen.ps1
-cmake -S . -B build -G Ninja
-cmake --build build --target SonicAdvanceRecomp
 ```
 
-Europe remains the default Sonic Advance 1 build. For USA, run
-`tools/regen.ps1 -USA`, then configure a separate directory with
-`-DSA1_USA_ROM=ON`. For Sonic Advance 2 or 3, run
-`tools/regen.ps1 -Title 2` or `-Title 3`, then configure with
-`-DSONIC_ADVANCE_TITLE=2` or `=3` and build `SonicAdvance2Recomp` or
-`SonicAdvance3Recomp`. Keep each title's build directory separate.
+Windows requires Python 3, CMake, Ninja, Git, and MSYS2 MinGW64 with GCC,
+SDL2 and OpenGL development libraries at `C:/msys64/mingw64`:
 
-In recomp-ui, enable the Adaptive Widescreen mod and select **Fit to screen**.
-Fit follows window and fullscreen aspect changes; it retains the original
-pixel scale and reveals stage content in the margins.
+```powershell
+tools/build-windows.ps1 --rom C:/private/SonicAdvanceRecomp.gba --bios C:/private/gba_bios.bin --package
+```
 
-### Decomp symbols and static coverage
+Linux requires Python 3.10+, GCC/G++, CMake, Ninja, SDL2 and OpenGL headers
+(`sudo apt install build-essential cmake ninja-build libsdl2-dev libgl1-mesa-dev python3`).
+The AppImage built on Ubuntu 24.04 targets Ubuntu 24.04 or newer x86_64 hosts:
 
-Function seeds, names, the code/data split and the IWRAM code copies come from
-the [SAT-R](https://github.com/SAT-R/sa2) Sonic Advance decompilation, pinned
-as the `third_party/sa2` submodule (its `sa1` target). The tracked files under
-[`symbols/`](symbols/) are already imported and `tools/regen.ps1` layers them
-automatically. Because the decomp enumerates every function, static coverage
-comes from it directly rather than from runtime dispatch-miss manifests.
+```sh
+bash tools/build-linux.sh --rom /private/SonicAdvanceRecomp.gba --bios /private/gba_bios.bin --package
+```
 
-To re-import after bumping the submodule, run `tools/decomp/import-symbols.sh`
-under WSL. It builds `sa1` at the pinned revision and refuses to import unless
-the build reproduces this project's ROM SHA-1 exactly.
+The scripts verify input hashes and pinned engine/UI commits, build the
+recompiler, regenerate guest and BIOS sources, then compile with at most four
+jobs and reduced priority. `--engine`, `--ui`, `--producer`, `--build-dir`,
+`--skip-regen` and `--jobs 1..4` support local worktrees. They never edit the
+game configuration or publish a release. Output lands under `release-stage/`:
+Windows ZIP; Linux AppImage and directory tarball. Packaging verifies the own
+catalog/artwork and excludes private inputs. AppImage tooling downloads are
+SHA-256 pinned. Generated game/BIOS C++ stays private and untracked.
 
-The decomp is used only as a source of facts (names, addresses, sizes, layout
-formats). None of its source or data enters this repository or the build.
+Europe remains the default SA1 build and retains its decomp symbol overlay and
+renderer. Add `--usa` to either build script for the separate USA build. Each
+variant has its own build directory, ROM selection and cartridge save.
+The pinned SAT-R decomp supplies Europe symbol facts only; its source is never
+linked. USA uses independent discovery and ROM-bound presentation hooks.
 
-## License
+Windows settings, mods and saves live beside the executable. The AppImage uses
+`${XDG_DATA_HOME:-~/.local/share}/SonicAdvanceRecomp` as its writable title home;
+`SONICADVANCERECOMP_HOME` overrides it. Upgrades refresh the shipped mod catalog
+while preserving user settings and installed mods.
 
-PolyForm Noncommercial 1.0.0 — see [`LICENSE`](LICENSE). Third-party
-components retain their own licenses.
+Portable entity regression checks need no ROM:
 
-## Legal
+```sh
+cmake -S tests -B build-tests
+cmake --build build-tests --parallel 4
+ctest --test-dir build-tests --output-on-failure
+```
 
-This is an unofficial, non-commercial preservation and research project. It
-is not affiliated with or endorsed by SEGA or Sonic Team. Sonic the Hedgehog
-and related names, characters, artwork, and game data are trademarks or
-copyrights of their respective owners.
+## Credits and license
+
+Split from [the original family implementation](https://github.com/mstan/SonicAdvanceRecomp/commit/7e71df90e995f2bcb0eda2815983c043f0d5a251),
+retaining its Git history and reviewed renderer/entity code. ROM/decomp resources
+provide address and layout facts; native game behavior comes from the user's ROM.
+[Cover art source](recomp/launcher/README.md).
+
+PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE). Third-party components
+retain their own licenses. This unofficial project is not affiliated with SEGA
+or Sonic Team. Game names, characters and artwork belong to their owners.
