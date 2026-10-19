@@ -127,6 +127,7 @@ constexpr const char* kHookId = "sonic-advance.adaptive-view.oam";
 bool g_enabled = false;
 unsigned g_extra_left = 0;
 unsigned g_extra_right = 0;
+unsigned g_background_left = 0;
 bool g_ready = false;
 
 struct Layer {
@@ -297,13 +298,23 @@ int tile_provider(int bg, int hw_x, int screen_y, std::uint16_t* out) {
         ? gba::kWsTilemapReplace : gba::kWsTilemapUnavailable;
 }
 
-// Reflect BG3 margin samples inside a non-tiling panorama (see
-// bg3_panorama_width). Output x is the physical column of the widened view.
+// Wrapped scenery retains the centered sampling origin and the game's own
+// raster scroll. Anchoring terrain at a stage edge must not drag the sky as
+// the original screen moves within the wide view. Non-tiling BG3 panoramas
+// still reflect their margins inside the authored span.
 int bg_x_provider(int bg, int output_x, int screen_y, int* out_hw_x) {
-    if (!g_ready || bg != 3 || g_bg3_span <= 0 || !out_hw_x)
+    if (!g_ready || bg < 0 || bg > 3 || !out_hw_x)
         return g_prev_bg_x ? g_prev_bg_x(bg, output_x, screen_y, out_hw_x) : 0;
-    const int hx = output_x - static_cast<int>(g_extra_left);
-    if (hx >= 0 && hx < 240) return 0;
+    const bool background = g_layers[bg].kind == Layer::Wrapped;
+    const unsigned left = background ? g_background_left : g_extra_left;
+    const int hx = output_x - static_cast<int>(left);
+    if (bg != 3 || g_bg3_span <= 0 || (hx >= 0 && hx < 240)) {
+        if (background && left != g_extra_left) {
+            *out_hw_x = hx;
+            return 1;
+        }
+        return g_prev_bg_x ? g_prev_bg_x(bg, output_x, screen_y, out_hw_x) : 0;
+    }
     gba::GbaBus* bus = gbarecomp::active_bus();
     if (!bus) return 0;
     const int hofs = io16(bus->io().raw(), 0x1Cu) & 0x1FF;
@@ -482,7 +493,7 @@ void install_providers() {
         g_prev_bg_x = gba::g_ws_bg_x_provider;
         gba::g_ws_bg_x_provider = bg_x_provider;
     }
-    gba::g_ws_bg_x_provider_layers |= 1u << 3;
+    gba::g_ws_bg_x_provider_layers |= 0xFu;
     if (g_runtime_thumb_alu_imm_override != immediate_override) {
         g_prev_imm = g_runtime_thumb_alu_imm_override;
         g_runtime_thumb_alu_imm_override = immediate_override;
@@ -522,6 +533,7 @@ void set_extended_view_enabled(bool enabled) {
 void install_extended_view(std::uint32_t extra_left, std::uint32_t extra_right) {
     g_extra_left = extra_left;
     g_extra_right = extra_right;
+    g_background_left = extra_left;
     if (!g_enabled) return;
     install_providers();
 }
@@ -554,6 +566,7 @@ void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
     if (!g_enabled || !frame) return;
     g_extra_left = frame->extra_left;
     g_extra_right = frame->extra_right;
+    g_background_left = frame->extra_left;
     gba::g_ws_native_view_left = -1;
     if (frame->extra_left == 0 && frame->extra_right == 0) {
         entity_view::update(0, 0, frame->frame_count);
