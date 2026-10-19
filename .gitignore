@@ -43,3 +43,5 @@ playtest/
 release-linux/
 rom-usa.cfg
 config-usa.ini
+
+release-stage*/
