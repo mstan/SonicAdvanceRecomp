@@ -77,7 +77,8 @@ def main():
                 cmd+=['--config',ROOT/'symbols/ASOP_symbols.toml','--symbols',ROOT/'symbols/imported_symbols.tsv',
                       '--data-symbols',ROOT/'symbols/imported_data_symbols.tsv']
             run(*cmd,'--out',generated,'--max-functions','65536')
-        run(producer,'--bios',bios,'--out',build/'generated-bios','--max-functions','4096')
+        run(producer,'--bios',bios,'--config',engine/'bios/gba_bios.toml',
+            '--out',build/'generated-bios','--max-functions','4096')
         flags=[f'-DGBARECOMP_ROOT={engine.as_posix()}',f'-DRECOMP_UI_ROOT={ui.as_posix()}',
                f'-DGBARECOMP_RUNTIME_UI_ROOT={ui.as_posix()}',f'-DGBA_GAME_GENERATED_ROOT={generated.as_posix()}',
                f'-DGBARECOMP_GENERATED_BIOS_DIR={(build/"generated-bios").as_posix()}',
