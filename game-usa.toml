@@ -69,6 +69,9 @@ addr = 0x0800861A
 addr = 0x0800861C
 [[thumb_alu_immediate_override]]
 addr = 0x08008546
+[[thumb_alu_immediate_override]]
+addr = 0x08008714
+note = "Ordinary ring region loop: expand the actual camera-right stop"
 
 # Adaptive view entity lifecycle: reviewed horizontal operands only.
 [[mod_function_hook]]

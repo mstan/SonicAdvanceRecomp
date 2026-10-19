@@ -113,6 +113,10 @@ note = "Task_RingsMgrMain: movs r1,#128 (<<1 = 256) ring cull span"
 addr = 0x08008546
 note = "Task_RingsMgrMain: adds r0,#240 region loop end -> 240 + extra_right"
 
+[[thumb_alu_immediate_override]]
+addr = 0x08008714
+note = "Task_RingsMgrMain: ordinary ring region loop end -> 240 + extra_right"
+
 # Adaptive view entity lifecycle: reviewed horizontal operands only.
 [[mod_function_hook]]
 addr = 0x080088A8
