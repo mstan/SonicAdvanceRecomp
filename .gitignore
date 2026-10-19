@@ -1,6 +1,7 @@
 roms/
 *.gba
 *.GBA
+generated/
 generated/*.c
 generated/*.cpp
 generated/*.h

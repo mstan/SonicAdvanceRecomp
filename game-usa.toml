@@ -1,0 +1,71 @@
+# Sonic Advance (USA, ASOE revision 0). No Europe decomp seed overlay.
+[game]
+name = "Sonic Advance (USA)"
+short_name = "sonic_advance_usa"
+[program]
+name = "Sonic Advance (USA)"
+id = "ASOE"
+load_address = 0x08000000
+size = 0x00800000
+entry_pc = 0x08000000
+aot_scan_start = 0x08000000
+aot_scan_end = 0x08800000
+static_resume_all = true
+codegen_shards = 64
+[identity]
+sha1 = "d842afa7dd1e84de08addb94a51506f1bcafd551"
+md5 = "49ecc8ef1988e7ae81fbda1b4cf71eed"
+[bios]
+path = "gbarecomp/bios/gba_bios.bin"
+sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+hle = false
+[rom]
+path = "roms/sonic_advance_usa.gba"
+sha1 = "d842afa7dd1e84de08addb94a51506f1bcafd551"
+[save]
+type = "flash512"
+size = 65536
+path = "saves/sonic_advance_usa.sav"
+[runtime]
+debug_port = 19895
+window_title = "SonicAdvanceRecomp (USA)"
+[video]
+screen = "frontlit"
+widescreen = 0
+sharp_filter = true
+affine_filter = true
+[audio]
+shadow = false
+
+[[mod_function_hook]]
+addr = 0x08004158
+mode = "thumb"
+note = "DisplaySprite: observe sprite OAM anchor"
+[[mod_function_hook]]
+addr = 0x080047FC
+mode = "thumb"
+note = "OamMalloc: observe caller attribution"
+[[mod_function_hook]]
+addr = 0x08004894
+mode = "thumb"
+note = "ProcessOamBuffers: observe hardware order"
+[[mod_function_hook]]
+addr = 0x08053098
+mode = "thumb"
+note = "USA HUD text: observe stage UI caller"
+[[thumb_alu_immediate_override]]
+addr = 0x0800423C
+[[thumb_alu_immediate_override]]
+addr = 0x08004242
+[[thumb_alu_immediate_override]]
+addr = 0x08008402
+[[thumb_alu_immediate_override]]
+addr = 0x08008404
+[[thumb_alu_immediate_override]]
+addr = 0x08008396
+[[thumb_alu_immediate_override]]
+addr = 0x0800861A
+[[thumb_alu_immediate_override]]
+addr = 0x0800861C
+[[thumb_alu_immediate_override]]
+addr = 0x08008546

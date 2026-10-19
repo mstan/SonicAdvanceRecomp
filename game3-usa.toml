@@ -1,0 +1,63 @@
+[game]
+name = "Sonic Advance 3 (USA)"
+short_name = "sonic_advance_3_usa"
+[program]
+name = "Sonic Advance 3 (USA)"
+id = "B3SE"
+load_address = 0x08000000
+size = 0x01000000
+entry_pc = 0x08000000
+aot_scan_start = 0x08000000
+aot_scan_end = 0x09000000
+static_resume_all = true
+codegen_shards = 64
+[identity]
+sha1 = "30db467effa5014806d42db57e2299398a51355b"
+md5 = "e0533faf6aa36e3111669574f1c5df92"
+[bios]
+path = "gbarecomp/bios/gba_bios.bin"
+sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+hle = false
+[rom]
+path = "roms/sonic_advance_3_usa.gba"
+sha1 = "30db467effa5014806d42db57e2299398a51355b"
+[save]
+type = "flash512"
+size = 65536
+path = "saves/sonic_advance_3_usa.sav"
+[runtime]
+debug_port = 19903
+window_title = "Sonic Advance 3 Recomp"
+[video]
+screen = "frontlit"
+sharp_filter = true
+affine_filter = true
+[[mod_function_hook]]
+addr = 0x080BFFB4
+mode = "thumb"
+[[mod_function_hook]]
+addr = 0x080C0D04
+mode = "thumb"
+[[mod_function_hook]]
+addr = 0x080C0D9C
+mode = "thumb"
+[[thumb_alu_immediate_override]]
+addr = 0x080C0160
+[[thumb_alu_immediate_override]]
+addr = 0x080C0166
+[[thumb_alu_immediate_override]]
+addr = 0x0802A15A
+[[thumb_alu_immediate_override]]
+addr = 0x0802A15C
+[[thumb_alu_immediate_override]]
+addr = 0x0802A5B0
+[[thumb_alu_immediate_override]]
+addr = 0x0802A5B2
+[[thumb_alu_immediate_override]]
+addr = 0x0802A104
+[[thumb_alu_immediate_override]]
+addr = 0x0802A286
+[[thumb_alu_immediate_override]]
+addr = 0x0802A562
+[[thumb_alu_immediate_override]]
+addr = 0x0802A6A0
