@@ -69,3 +69,975 @@ addr = 0x0800861A
 addr = 0x0800861C
 [[thumb_alu_immediate_override]]
 addr = 0x08008546
+
+# Adaptive view entity lifecycle: reviewed horizontal operands only.
+[[mod_function_hook]]
+addr = 0x080088A8
+mode = "thumb"
+note = "Observe native entity full scan after adaptive resize"
+[[thumb_alu_immediate_override]]
+addr = 0x0800890A # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x0800890E # entity manager X right
+[[thumb_alu_immediate_override]]
+addr = 0x08008DAE # entity manager X right
+[[thumb_alu_immediate_override]]
+addr = 0x08008DC8 # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x08008DD0 # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x08008E28 # entity manager X left
+[[thumb_alu_immediate_override]]
+addr = 0x08008E30 # entity manager X right
+[[thumb_alu_immediate_override]]
+addr = 0x08017758 # screen X bias: Task_NutsAndBolts
+[[thumb_alu_immediate_override]]
+addr = 0x0801775C # screen X extent: Task_NutsAndBolts
+[[thumb_alu_immediate_override]]
+addr = 0x0801BCFC # screen X bias: Task_MysteryItemBox_Main1
+[[thumb_alu_immediate_override]]
+addr = 0x0801BCFE # screen X extent: Task_MysteryItemBox_Main1
+[[thumb_alu_immediate_override]]
+addr = 0x0801C084 # screen X bias: Task_MysteryItemBox_Main0
+[[thumb_alu_immediate_override]]
+addr = 0x0801C088 # screen X extent: Task_MysteryItemBox_Main0
+[[thumb_alu_immediate_override]]
+addr = 0x0801D5D0 # screen X bias: Task_KikiMain
+[[thumb_alu_immediate_override]]
+addr = 0x0801D5D4 # screen X extent: Task_KikiMain
+[[thumb_alu_immediate_override]]
+addr = 0x0801D6D8 # screen X bias: sa2__Task_8053A38
+[[thumb_alu_immediate_override]]
+addr = 0x0801D6DC # screen X extent: sa2__Task_8053A38
+[[thumb_alu_immediate_override]]
+addr = 0x0801DE54 # screen X bias: Task_BuzzerInit
+[[thumb_alu_immediate_override]]
+addr = 0x0801DE58 # screen X extent: Task_BuzzerInit
+[[thumb_alu_immediate_override]]
+addr = 0x0801E0B2 # screen X bias: Task_801E034
+[[thumb_alu_immediate_override]]
+addr = 0x0801E0B6 # screen X extent: Task_801E034
+[[thumb_alu_immediate_override]]
+addr = 0x0801E1EA # screen X bias: Task_Buzzer_801E190
+[[thumb_alu_immediate_override]]
+addr = 0x0801E1EE # screen X extent: Task_Buzzer_801E190
+[[thumb_alu_immediate_override]]
+addr = 0x0801E3F8 # screen X bias: Task_BuzzerProjectileMain
+[[thumb_alu_immediate_override]]
+addr = 0x0801E3FC # screen X extent: Task_BuzzerProjectileMain
+[[thumb_alu_immediate_override]]
+addr = 0x0801EAE4 # screen X bias: Task_ItemBoxMain
+[[thumb_alu_immediate_override]]
+addr = 0x0801EAE8 # screen X extent: Task_ItemBoxMain
+[[thumb_alu_immediate_override]]
+addr = 0x080202BC # screen X bias: Task_Spikes_Up
+[[thumb_alu_immediate_override]]
+addr = 0x080202C0 # screen X extent: Task_Spikes_Up
+[[thumb_alu_immediate_override]]
+addr = 0x08020488 # screen X bias: Task_Spikes_Down
+[[thumb_alu_immediate_override]]
+addr = 0x0802048C # screen X extent: Task_Spikes_Down
+[[thumb_alu_immediate_override]]
+addr = 0x080208B8 # screen X bias: Task_Spikes_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x080208BC # screen X extent: Task_Spikes_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x08020A68 # screen X bias: Task_Spikes_HidingUp
+[[thumb_alu_immediate_override]]
+addr = 0x08020A6C # screen X extent: Task_Spikes_HidingUp
+[[thumb_alu_immediate_override]]
+addr = 0x08020C60 # screen X bias: Task_Spikes_HidingDown
+[[thumb_alu_immediate_override]]
+addr = 0x08020C64 # screen X extent: Task_Spikes_HidingDown
+[[thumb_alu_immediate_override]]
+addr = 0x08021782 # screen X bias: Task_CheckpointMain
+[[thumb_alu_immediate_override]]
+addr = 0x08021786 # screen X extent: Task_CheckpointMain
+[[thumb_alu_immediate_override]]
+addr = 0x0802184C # screen X bias: Task_Checkpoint1
+[[thumb_alu_immediate_override]]
+addr = 0x08021850 # screen X extent: Task_Checkpoint1
+[[thumb_alu_immediate_override]]
+addr = 0x08021916 # screen X bias: Task_Checkpoint2
+[[thumb_alu_immediate_override]]
+addr = 0x0802191A # screen X extent: Task_Checkpoint2
+[[thumb_alu_immediate_override]]
+addr = 0x08021B3A # screen X bias: Task_Spring_Normal_Up
+[[thumb_alu_immediate_override]]
+addr = 0x08021B3E # screen X extent: Task_Spring_Normal_Up
+[[thumb_alu_immediate_override]]
+addr = 0x08021BFA # screen X bias: Task_8021BC0
+[[thumb_alu_immediate_override]]
+addr = 0x08021BFE # screen X extent: Task_8021BC0
+[[thumb_alu_immediate_override]]
+addr = 0x08021DEA # screen X bias: Task_Spring_Normal_Down
+[[thumb_alu_immediate_override]]
+addr = 0x08021DEE # screen X extent: Task_Spring_Normal_Down
+[[thumb_alu_immediate_override]]
+addr = 0x08021EAA # screen X bias: Task_8021E70
+[[thumb_alu_immediate_override]]
+addr = 0x08021EAE # screen X extent: Task_8021E70
+[[thumb_alu_immediate_override]]
+addr = 0x0802207C # screen X bias: Task_Spring_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x08022080 # screen X extent: Task_Spring_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x08022104 # screen X bias: Task_80220FC
+[[thumb_alu_immediate_override]]
+addr = 0x08022108 # screen X extent: Task_80220FC
+[[thumb_alu_immediate_override]]
+addr = 0x080222D4 # screen X bias: Task_Spring_Big_Up
+[[thumb_alu_immediate_override]]
+addr = 0x080222D8 # screen X extent: Task_Spring_Big_Up
+[[thumb_alu_immediate_override]]
+addr = 0x0802235C # screen X bias: Task_8022354
+[[thumb_alu_immediate_override]]
+addr = 0x08022360 # screen X extent: Task_8022354
+[[thumb_alu_immediate_override]]
+addr = 0x08022514 # screen X bias: Task_Spring_Small_Up
+[[thumb_alu_immediate_override]]
+addr = 0x08022518 # screen X extent: Task_Spring_Small_Up
+[[thumb_alu_immediate_override]]
+addr = 0x0802259C # screen X bias: Task_8022594
+[[thumb_alu_immediate_override]]
+addr = 0x080225A0 # screen X extent: Task_8022594
+[[thumb_alu_immediate_override]]
+addr = 0x08023442 # screen X bias: Task_DecorationMain
+[[thumb_alu_immediate_override]]
+addr = 0x08023446 # screen X extent: Task_DecorationMain
+[[thumb_alu_immediate_override]]
+addr = 0x08023A28 # screen X bias: Task_Toggle_PlayerLayer
+[[thumb_alu_immediate_override]]
+addr = 0x08023A2E # screen X extent: Task_Toggle_PlayerLayer
+[[thumb_alu_immediate_override]]
+addr = 0x08023C12 # screen X bias: Task_GrindRailStart
+[[thumb_alu_immediate_override]]
+addr = 0x08023C18 # screen X extent: Task_GrindRailStart
+[[thumb_alu_immediate_override]]
+addr = 0x08023E46 # screen X bias: Task_GrindRailEnd
+[[thumb_alu_immediate_override]]
+addr = 0x08023E4C # screen X extent: Task_GrindRailEnd
+[[thumb_alu_immediate_override]]
+addr = 0x08024310 # screen X bias: Task_PlatformThin
+[[thumb_alu_immediate_override]]
+addr = 0x08024314 # screen X extent: Task_PlatformThin
+[[thumb_alu_immediate_override]]
+addr = 0x0802462A # screen X bias: Task_PlatformThin_Falling
+[[thumb_alu_immediate_override]]
+addr = 0x0802462E # screen X extent: Task_PlatformThin_Falling
+[[thumb_alu_immediate_override]]
+addr = 0x0802482A # screen X bias: Task_802473C
+[[thumb_alu_immediate_override]]
+addr = 0x0802482E # screen X extent: Task_802473C
+[[thumb_alu_immediate_override]]
+addr = 0x08024A28 # screen X bias: Task_802492C
+[[thumb_alu_immediate_override]]
+addr = 0x08024A2C # screen X extent: Task_802492C
+[[thumb_alu_immediate_override]]
+addr = 0x08024F68 # screen X bias: Task_PlatformCrumbling
+[[thumb_alu_immediate_override]]
+addr = 0x08024F6C # screen X extent: Task_PlatformCrumbling
+[[thumb_alu_immediate_override]]
+addr = 0x08025106 # screen X bias: Task_8025008
+[[thumb_alu_immediate_override]]
+addr = 0x0802510A # screen X extent: Task_8025008
+[[thumb_alu_immediate_override]]
+addr = 0x08025662 # world X right: Task_ToBeContinuedText
+[[thumb_alu_immediate_override]]
+addr = 0x0802566E # world X left: Task_ToBeContinuedText
+[[thumb_alu_immediate_override]]
+addr = 0x08027CF8 # screen X bias: Task_BreakableWall
+[[thumb_alu_immediate_override]]
+addr = 0x08027CFC # screen X extent: Task_BreakableWall
+[[thumb_alu_immediate_override]]
+addr = 0x0804BEA0 # screen X bias: Task_DrowningCountdown
+[[thumb_alu_immediate_override]]
+addr = 0x0804BEA4 # screen X extent: Task_DrowningCountdown
+[[thumb_alu_immediate_override]]
+addr = 0x0804C204 # screen X bias: Task_SpawnAirBubbles
+[[thumb_alu_immediate_override]]
+addr = 0x0804C208 # screen X extent: Task_SpawnAirBubbles
+[[thumb_alu_immediate_override]]
+addr = 0x0804D72A # world X right: Task_Interactable034
+[[thumb_alu_immediate_override]]
+addr = 0x0804D738 # world X left: Task_Interactable034
+[[thumb_alu_immediate_override]]
+addr = 0x0804D8EA # world X right: Task_MiniLoop_Base
+[[thumb_alu_immediate_override]]
+addr = 0x0804D8F8 # world X left: Task_MiniLoop_Base
+[[thumb_alu_immediate_override]]
+addr = 0x0804DB7E # world X right: Task_WaterBridge
+[[thumb_alu_immediate_override]]
+addr = 0x0804DB8C # world X left: Task_WaterBridge
+[[thumb_alu_immediate_override]]
+addr = 0x0804DE9C # world X right: Task_WaterBridgeSplash
+[[thumb_alu_immediate_override]]
+addr = 0x0804DEAC # world X left: Task_WaterBridgeSplash
+[[thumb_alu_immediate_override]]
+addr = 0x0804DF52 # world X right: Task_MiniLoop_StartBoost
+[[thumb_alu_immediate_override]]
+addr = 0x0804DF60 # world X left: Task_MiniLoop_StartBoost
+[[thumb_alu_immediate_override]]
+addr = 0x0804E02C # world X right: Task_MiniLoop_Exit
+[[thumb_alu_immediate_override]]
+addr = 0x0804E03A # world X left: Task_MiniLoop_Exit
+[[thumb_alu_immediate_override]]
+addr = 0x0804E222 # world X right: Task_MiniLoop_Entrance
+[[thumb_alu_immediate_override]]
+addr = 0x0804E230 # world X left: Task_MiniLoop_Entrance
+[[thumb_alu_immediate_override]]
+addr = 0x0804E390 # world X right: Task_MiniLoop_Exit
+[[thumb_alu_immediate_override]]
+addr = 0x0804E39E # world X left: Task_MiniLoop_Exit
+[[thumb_alu_immediate_override]]
+addr = 0x080545B2 # screen X bias: Task_FlyingAnimal
+[[thumb_alu_immediate_override]]
+addr = 0x080545B6 # screen X extent: Task_FlyingAnimal
+[[thumb_alu_immediate_override]]
+addr = 0x0805475C # screen X bias: Task_BouncingAnimal
+[[thumb_alu_immediate_override]]
+addr = 0x08054760 # screen X extent: Task_BouncingAnimal
+[[thumb_alu_immediate_override]]
+addr = 0x080548D6 # screen X bias: Task_StaticAnimalMain
+[[thumb_alu_immediate_override]]
+addr = 0x080548DA # screen X extent: Task_StaticAnimalMain
+[[thumb_alu_immediate_override]]
+addr = 0x0806BE64 # screen X bias: sub_806BDC4
+[[thumb_alu_immediate_override]]
+addr = 0x0806BE68 # screen X extent: sub_806BDC4
+[[thumb_alu_immediate_override]]
+addr = 0x0806C066 # screen X bias: CreateEntity_GamiGami
+[[thumb_alu_immediate_override]]
+addr = 0x0806C06A # screen X extent: CreateEntity_GamiGami
+[[thumb_alu_immediate_override]]
+addr = 0x0806C268 # screen X bias: Task_GamiGamiInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806C26C # screen X extent: Task_GamiGamiInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806C4C8 # screen X bias: CreateGamiGamiProjectiles
+[[thumb_alu_immediate_override]]
+addr = 0x0806C4CC # screen X extent: CreateGamiGamiProjectiles
+[[thumb_alu_immediate_override]]
+addr = 0x0806C740 # screen X bias: Task_RhinotankInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806C744 # screen X extent: Task_RhinotankInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806C970 # screen X bias: Task_RhinotankInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806C974 # screen X extent: Task_RhinotankInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806CC16 # screen X bias: Task_806CBD0
+[[thumb_alu_immediate_override]]
+addr = 0x0806CC1A # screen X extent: Task_806CBD0
+[[thumb_alu_immediate_override]]
+addr = 0x0806CECE # screen X bias: Task_KeroKeroInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806CED2 # screen X extent: Task_KeroKeroInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806D0C0 # screen X bias: Task_KeroKeroInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806D0C4 # screen X extent: Task_KeroKeroInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806D394 # screen X bias: Task_806D2B8
+[[thumb_alu_immediate_override]]
+addr = 0x0806D398 # screen X extent: Task_806D2B8
+[[thumb_alu_immediate_override]]
+addr = 0x0806D5A4 # screen X bias: CreateEntity_Hanabii
+[[thumb_alu_immediate_override]]
+addr = 0x0806D5A8 # screen X extent: CreateEntity_Hanabii
+[[thumb_alu_immediate_override]]
+addr = 0x0806D7E2 # screen X bias: Task_HanabiiInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806D7E6 # screen X extent: Task_HanabiiInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806D8C6 # screen X bias: Task_806D804
+[[thumb_alu_immediate_override]]
+addr = 0x0806D8CA # screen X extent: Task_806D804
+[[thumb_alu_immediate_override]]
+addr = 0x0806DB3A # screen X bias: Task_HanabiiProjectile
+[[thumb_alu_immediate_override]]
+addr = 0x0806DB3E # screen X extent: Task_HanabiiProjectile
+[[thumb_alu_immediate_override]]
+addr = 0x0806DF5A # screen X bias: Task_Pierrot
+[[thumb_alu_immediate_override]]
+addr = 0x0806DF5E # screen X extent: Task_Pierrot
+[[thumb_alu_immediate_override]]
+addr = 0x0806E11A # screen X bias: CreateEntity_Slot
+[[thumb_alu_immediate_override]]
+addr = 0x0806E11E # screen X extent: CreateEntity_Slot
+[[thumb_alu_immediate_override]]
+addr = 0x0806E308 # screen X bias: Task_SlotInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806E30C # screen X extent: Task_SlotInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806E5B6 # screen X bias: Task_SlotProjectileMain
+[[thumb_alu_immediate_override]]
+addr = 0x0806E5BA # screen X extent: Task_SlotProjectileMain
+[[thumb_alu_immediate_override]]
+addr = 0x0806E868 # screen X bias: sub_806E7E0
+[[thumb_alu_immediate_override]]
+addr = 0x0806E86C # screen X extent: sub_806E7E0
+[[thumb_alu_immediate_override]]
+addr = 0x0806EAE0 # screen X bias: Task_LeonInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806EAE4 # screen X extent: Task_LeonInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806EC4E # screen X bias: Task_LeonInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806EC52 # screen X extent: Task_LeonInit
+[[thumb_alu_immediate_override]]
+addr = 0x0806F208 # screen X bias: CreateEntity_Wamu
+[[thumb_alu_immediate_override]]
+addr = 0x0806F20C # screen X extent: CreateEntity_Wamu
+[[thumb_alu_immediate_override]]
+addr = 0x0806F980 # screen X bias: Task_Wamu
+[[thumb_alu_immediate_override]]
+addr = 0x0806F984 # screen X extent: Task_Wamu
+[[thumb_alu_immediate_override]]
+addr = 0x0806FBC2 # screen X bias: CreateEntity_Mirror
+[[thumb_alu_immediate_override]]
+addr = 0x0806FBC6 # screen X extent: CreateEntity_Mirror
+[[thumb_alu_immediate_override]]
+addr = 0x0806FD92 # screen X bias: Task_Mirror
+[[thumb_alu_immediate_override]]
+addr = 0x0806FD96 # screen X extent: Task_Mirror
+[[thumb_alu_immediate_override]]
+addr = 0x0806FF7C # screen X bias: Task_MirrorShoot
+[[thumb_alu_immediate_override]]
+addr = 0x0806FF80 # screen X extent: Task_MirrorShoot
+[[thumb_alu_immediate_override]]
+addr = 0x080700DC # screen X bias: CreateEntity_Oct
+[[thumb_alu_immediate_override]]
+addr = 0x080700E0 # screen X extent: CreateEntity_Oct
+[[thumb_alu_immediate_override]]
+addr = 0x08070334 # screen X bias: Task_OctInit
+[[thumb_alu_immediate_override]]
+addr = 0x08070338 # screen X extent: Task_OctInit
+[[thumb_alu_immediate_override]]
+addr = 0x08070484 # screen X bias: sub_807033C
+[[thumb_alu_immediate_override]]
+addr = 0x08070488 # screen X extent: sub_807033C
+[[thumb_alu_immediate_override]]
+addr = 0x08070660 # screen X bias: sub_807051C
+[[thumb_alu_immediate_override]]
+addr = 0x08070664 # screen X extent: sub_807051C
+[[thumb_alu_immediate_override]]
+addr = 0x08070876 # screen X bias: CreateOctProjectile
+[[thumb_alu_immediate_override]]
+addr = 0x0807087A # screen X extent: CreateOctProjectile
+[[thumb_alu_immediate_override]]
+addr = 0x08070A58 # screen X bias: CreateEntity_Senbon
+[[thumb_alu_immediate_override]]
+addr = 0x08070A5C # screen X extent: CreateEntity_Senbon
+[[thumb_alu_immediate_override]]
+addr = 0x08070BE2 # world X right: Task_Fireball
+[[thumb_alu_immediate_override]]
+addr = 0x08070BEE # world X left: Task_Fireball
+[[thumb_alu_immediate_override]]
+addr = 0x08070D92 # screen X bias: Task_8070CB4
+[[thumb_alu_immediate_override]]
+addr = 0x08070D96 # screen X extent: Task_8070CB4
+[[thumb_alu_immediate_override]]
+addr = 0x08070ED6 # screen X bias: Task_Fireball
+[[thumb_alu_immediate_override]]
+addr = 0x08070EDA # screen X extent: Task_Fireball
+[[thumb_alu_immediate_override]]
+addr = 0x080710A6 # screen X bias: Task_FireballUpdateRise
+[[thumb_alu_immediate_override]]
+addr = 0x080710AA # screen X extent: Task_FireballUpdateRise
+[[thumb_alu_immediate_override]]
+addr = 0x080712A8 # screen X bias: CreateFireballSparks
+[[thumb_alu_immediate_override]]
+addr = 0x080712AC # screen X extent: CreateFireballSparks
+[[thumb_alu_immediate_override]]
+addr = 0x08071396 # screen X bias: Task_FireballSpark
+[[thumb_alu_immediate_override]]
+addr = 0x0807139A # screen X extent: Task_FireballSpark
+[[thumb_alu_immediate_override]]
+addr = 0x0807147A # screen X bias: CreateEntity_Mole
+[[thumb_alu_immediate_override]]
+addr = 0x0807147E # screen X extent: CreateEntity_Mole
+[[thumb_alu_immediate_override]]
+addr = 0x08071788 # screen X bias: Task_Mole2
+[[thumb_alu_immediate_override]]
+addr = 0x0807178C # screen X extent: Task_Mole2
+[[thumb_alu_immediate_override]]
+addr = 0x080719C8 # screen X bias: Task_YukimaruGroundInit
+[[thumb_alu_immediate_override]]
+addr = 0x080719CC # screen X extent: Task_YukimaruGroundInit
+[[thumb_alu_immediate_override]]
+addr = 0x08071BE6 # screen X bias: Task_YukimaruGroundInit
+[[thumb_alu_immediate_override]]
+addr = 0x08071BEA # screen X extent: Task_YukimaruGroundInit
+[[thumb_alu_immediate_override]]
+addr = 0x08071F54 # screen X bias: CreateEntity_Yukimaru_Wall
+[[thumb_alu_immediate_override]]
+addr = 0x08071F58 # screen X extent: CreateEntity_Yukimaru_Wall
+[[thumb_alu_immediate_override]]
+addr = 0x08072182 # screen X bias: CreateEntity_Yukimaru_Wall
+[[thumb_alu_immediate_override]]
+addr = 0x08072186 # screen X extent: CreateEntity_Yukimaru_Wall
+[[thumb_alu_immediate_override]]
+addr = 0x08072344 # screen X bias: Task_YukimaruWallInit
+[[thumb_alu_immediate_override]]
+addr = 0x08072348 # screen X extent: Task_YukimaruWallInit
+[[thumb_alu_immediate_override]]
+addr = 0x08072596 # screen X bias: Task_YukimaruWallInit2
+[[thumb_alu_immediate_override]]
+addr = 0x0807259A # screen X extent: Task_YukimaruWallInit2
+[[thumb_alu_immediate_override]]
+addr = 0x08072774 # screen X bias: Task_YukimaruWallInit2
+[[thumb_alu_immediate_override]]
+addr = 0x08072778 # screen X extent: Task_YukimaruWallInit2
+[[thumb_alu_immediate_override]]
+addr = 0x08072972 # screen X bias: CreateSnowball2
+[[thumb_alu_immediate_override]]
+addr = 0x08072976 # screen X extent: CreateSnowball2
+[[thumb_alu_immediate_override]]
+addr = 0x08072C0A # screen X bias: Task_DrisameInit
+[[thumb_alu_immediate_override]]
+addr = 0x08072C0E # screen X extent: Task_DrisameInit
+[[thumb_alu_immediate_override]]
+addr = 0x08072FE6 # screen X bias: CreateIceBlock
+[[thumb_alu_immediate_override]]
+addr = 0x08072FEA # screen X extent: CreateIceBlock
+[[thumb_alu_immediate_override]]
+addr = 0x080733A8 # screen X bias: Task_IceBlock_8073364
+[[thumb_alu_immediate_override]]
+addr = 0x080733AC # screen X extent: Task_IceBlock_8073364
+[[thumb_alu_immediate_override]]
+addr = 0x0807353E # screen X bias: CreateEntity_Kuraa
+[[thumb_alu_immediate_override]]
+addr = 0x08073542 # screen X extent: CreateEntity_Kuraa
+[[thumb_alu_immediate_override]]
+addr = 0x0807386C # screen X bias: Task_80737A8
+[[thumb_alu_immediate_override]]
+addr = 0x08073870 # screen X extent: Task_80737A8
+[[thumb_alu_immediate_override]]
+addr = 0x08073A8C # screen X bias: CreateEntity_PenMk1
+[[thumb_alu_immediate_override]]
+addr = 0x08073A90 # screen X extent: CreateEntity_PenMk1
+[[thumb_alu_immediate_override]]
+addr = 0x08073EA2 # screen X bias: CreatePenMk1Snowball
+[[thumb_alu_immediate_override]]
+addr = 0x08073EA6 # screen X extent: CreatePenMk1Snowball
+[[thumb_alu_immediate_override]]
+addr = 0x080743D0 # screen X bias: CreateEntity_Tentou
+[[thumb_alu_immediate_override]]
+addr = 0x080743D4 # screen X extent: CreateEntity_Tentou
+[[thumb_alu_immediate_override]]
+addr = 0x0807455E # screen X bias: Task_TentouMain
+[[thumb_alu_immediate_override]]
+addr = 0x08074562 # screen X extent: Task_TentouMain
+[[thumb_alu_immediate_override]]
+addr = 0x0807473A # screen X bias: Task_TentouMain
+[[thumb_alu_immediate_override]]
+addr = 0x0807473E # screen X extent: Task_TentouMain
+[[thumb_alu_immediate_override]]
+addr = 0x080749A8 # screen X bias: sub_8074928
+[[thumb_alu_immediate_override]]
+addr = 0x080749AC # screen X extent: sub_8074928
+[[thumb_alu_immediate_override]]
+addr = 0x08074B7E # screen X bias: sub_8074928
+[[thumb_alu_immediate_override]]
+addr = 0x08074B82 # screen X extent: sub_8074928
+[[thumb_alu_immediate_override]]
+addr = 0x08074C3A # screen X bias: CreateTentouProjectiles
+[[thumb_alu_immediate_override]]
+addr = 0x08074C3E # screen X extent: CreateTentouProjectiles
+[[thumb_alu_immediate_override]]
+addr = 0x08074F52 # screen X bias: Task_Trampoline1
+[[thumb_alu_immediate_override]]
+addr = 0x08074F56 # screen X extent: Task_Trampoline1
+[[thumb_alu_immediate_override]]
+addr = 0x08075044 # screen X bias: sub_8074FB0
+[[thumb_alu_immediate_override]]
+addr = 0x08075048 # screen X extent: sub_8074FB0
+[[thumb_alu_immediate_override]]
+addr = 0x08075738 # screen X bias: Task_InclineRamp
+[[thumb_alu_immediate_override]]
+addr = 0x0807573E # screen X extent: Task_InclineRamp
+[[thumb_alu_immediate_override]]
+addr = 0x08075986 # screen X bias: Task_InclineRamp
+[[thumb_alu_immediate_override]]
+addr = 0x0807598C # screen X extent: Task_InclineRamp
+[[thumb_alu_immediate_override]]
+addr = 0x08075C74 # screen X bias: Task_Waterfall
+[[thumb_alu_immediate_override]]
+addr = 0x08075C7A # screen X extent: Task_Waterfall
+[[thumb_alu_immediate_override]]
+addr = 0x080763F2 # screen X bias: Task_WaterfallZone5
+[[thumb_alu_immediate_override]]
+addr = 0x080763F4 # screen X extent: Task_WaterfallZone5
+[[thumb_alu_immediate_override]]
+addr = 0x0807653C # screen X bias: Task_ShrubberyMain
+[[thumb_alu_immediate_override]]
+addr = 0x08076540 # screen X extent: Task_ShrubberyMain
+[[thumb_alu_immediate_override]]
+addr = 0x080771E4 # screen X bias: Task_Booster
+[[thumb_alu_immediate_override]]
+addr = 0x080771E8 # screen X extent: Task_Booster
+[[thumb_alu_immediate_override]]
+addr = 0x08077414 # screen X bias: Task_Booster
+[[thumb_alu_immediate_override]]
+addr = 0x08077418 # screen X extent: Task_Booster
+[[thumb_alu_immediate_override]]
+addr = 0x080774A8 # screen X bias: Task_Booster
+[[thumb_alu_immediate_override]]
+addr = 0x080774AC # screen X extent: Task_Booster
+[[thumb_alu_immediate_override]]
+addr = 0x0807766A # screen X bias: CreateEntity_RedFlag
+[[thumb_alu_immediate_override]]
+addr = 0x0807766E # screen X extent: CreateEntity_RedFlag
+[[thumb_alu_immediate_override]]
+addr = 0x080779CC # screen X bias: Task_8077918
+[[thumb_alu_immediate_override]]
+addr = 0x080779D0 # screen X extent: Task_8077918
+[[thumb_alu_immediate_override]]
+addr = 0x08077A6E # screen X bias: CreateEntity_WallPole_Left
+[[thumb_alu_immediate_override]]
+addr = 0x08077A72 # screen X extent: CreateEntity_WallPole_Left
+[[thumb_alu_immediate_override]]
+addr = 0x08077C00 # screen X bias: CreateEntity_WallPole_Right
+[[thumb_alu_immediate_override]]
+addr = 0x08077C04 # screen X extent: CreateEntity_WallPole_Right
+[[thumb_alu_immediate_override]]
+addr = 0x080785F0 # screen X bias: Task_ForcedSlide
+[[thumb_alu_immediate_override]]
+addr = 0x080785F6 # screen X extent: Task_ForcedSlide
+[[thumb_alu_immediate_override]]
+addr = 0x080788DA # screen X bias: Task_ForcedSlide
+[[thumb_alu_immediate_override]]
+addr = 0x080788DE # screen X extent: Task_ForcedSlide
+[[thumb_alu_immediate_override]]
+addr = 0x08078A4A # screen X bias: CreateEntity_BumperHexagon
+[[thumb_alu_immediate_override]]
+addr = 0x08078A4E # screen X extent: CreateEntity_BumperHexagon
+[[thumb_alu_immediate_override]]
+addr = 0x080790B6 # screen X bias: BumperCheckCollAndPosA1
+[[thumb_alu_immediate_override]]
+addr = 0x080790BA # screen X extent: BumperCheckCollAndPosA1
+[[thumb_alu_immediate_override]]
+addr = 0x08079264 # screen X bias: CreateEntity_BumperRound_LinearMov
+[[thumb_alu_immediate_override]]
+addr = 0x08079268 # screen X extent: CreateEntity_BumperRound_LinearMov
+[[thumb_alu_immediate_override]]
+addr = 0x080798EE # screen X bias: BumperCheckCollAndPosA2
+[[thumb_alu_immediate_override]]
+addr = 0x080798F2 # screen X extent: BumperCheckCollAndPosA2
+[[thumb_alu_immediate_override]]
+addr = 0x08079B06 # screen X bias: Task_BumperRound_CircularMov
+[[thumb_alu_immediate_override]]
+addr = 0x08079B0A # screen X extent: Task_BumperRound_CircularMov
+[[thumb_alu_immediate_override]]
+addr = 0x0807A312 # screen X bias: CreateEntity_BumperTriVertical
+[[thumb_alu_immediate_override]]
+addr = 0x0807A316 # screen X extent: CreateEntity_BumperTriVertical
+[[thumb_alu_immediate_override]]
+addr = 0x0807A47E # screen X bias: CreateEntity_BumperTriBig
+[[thumb_alu_immediate_override]]
+addr = 0x0807A482 # screen X extent: CreateEntity_BumperTriBig
+[[thumb_alu_immediate_override]]
+addr = 0x0807A576 # screen X bias: Task_BumperTriHorizontal
+[[thumb_alu_immediate_override]]
+addr = 0x0807A57A # screen X extent: Task_BumperTriHorizontal
+[[thumb_alu_immediate_override]]
+addr = 0x0807A6DC # screen X bias: Task_BumperTriHorizontal2
+[[thumb_alu_immediate_override]]
+addr = 0x0807A6E0 # screen X extent: Task_BumperTriHorizontal2
+[[thumb_alu_immediate_override]]
+addr = 0x0807A7C4 # screen X bias: Task_BumperTriHorizontal2
+[[thumb_alu_immediate_override]]
+addr = 0x0807A7C8 # screen X extent: Task_BumperTriHorizontal2
+[[thumb_alu_immediate_override]]
+addr = 0x0807A932 # screen X bias: Task_BumperTriVertical2
+[[thumb_alu_immediate_override]]
+addr = 0x0807A936 # screen X extent: Task_BumperTriVertical2
+[[thumb_alu_immediate_override]]
+addr = 0x0807C778 # screen X bias: Task_Flipper_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x0807C77C # screen X extent: Task_Flipper_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x0807C870 # screen X bias: Task_Flipper_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x0807C874 # screen X extent: Task_Flipper_Horizontal
+[[thumb_alu_immediate_override]]
+addr = 0x0807CD5E # screen X bias: Task_Flipper_Vertical
+[[thumb_alu_immediate_override]]
+addr = 0x0807CD62 # screen X extent: Task_Flipper_Vertical
+[[thumb_alu_immediate_override]]
+addr = 0x0807CDF8 # screen X bias: Task_Flipper_Vertical
+[[thumb_alu_immediate_override]]
+addr = 0x0807CDFC # screen X extent: Task_Flipper_Vertical
+[[thumb_alu_immediate_override]]
+addr = 0x0807E034 # screen X bias: Task_Platform_Square
+[[thumb_alu_immediate_override]]
+addr = 0x0807E038 # screen X extent: Task_Platform_Square
+[[thumb_alu_immediate_override]]
+addr = 0x0807E5B0 # screen X bias: Task_BarrelOfDoomMini
+[[thumb_alu_immediate_override]]
+addr = 0x0807E5B4 # screen X extent: Task_BarrelOfDoomMini
+[[thumb_alu_immediate_override]]
+addr = 0x0807E940 # screen X bias: sub_807E914
+[[thumb_alu_immediate_override]]
+addr = 0x0807E944 # screen X extent: sub_807E914
+[[thumb_alu_immediate_override]]
+addr = 0x0807EC9E # screen X bias: Task_SegaSonicLetter
+[[thumb_alu_immediate_override]]
+addr = 0x0807ECA2 # screen X extent: Task_SegaSonicLetter
+[[thumb_alu_immediate_override]]
+addr = 0x0807EF6C # screen X bias: Task_PartyBalloon
+[[thumb_alu_immediate_override]]
+addr = 0x0807EF70 # screen X extent: Task_PartyBalloon
+[[thumb_alu_immediate_override]]
+addr = 0x0807F350 # screen X bias: CreateEntity_ShipSwing
+[[thumb_alu_immediate_override]]
+addr = 0x0807F354 # screen X extent: CreateEntity_ShipSwing
+[[thumb_alu_immediate_override]]
+addr = 0x08080276 # screen X bias: Task_Platform_Spiked
+[[thumb_alu_immediate_override]]
+addr = 0x0808027A # screen X extent: Task_Platform_Spiked
+[[thumb_alu_immediate_override]]
+addr = 0x080805F6 # screen X bias: sub_80805C8
+[[thumb_alu_immediate_override]]
+addr = 0x080805FA # screen X extent: sub_80805C8
+[[thumb_alu_immediate_override]]
+addr = 0x08080D04 # screen X bias: Task_BowlRotating
+[[thumb_alu_immediate_override]]
+addr = 0x08080D08 # screen X extent: Task_BowlRotating
+[[thumb_alu_immediate_override]]
+addr = 0x08081006 # screen X bias: Task_BowlRotating
+[[thumb_alu_immediate_override]]
+addr = 0x0808100A # screen X extent: Task_BowlRotating
+[[thumb_alu_immediate_override]]
+addr = 0x080812A8 # screen X bias: Task_Bowl3
+[[thumb_alu_immediate_override]]
+addr = 0x080812AC # screen X extent: Task_Bowl3
+[[thumb_alu_immediate_override]]
+addr = 0x0808135A # screen X bias: Task_Bowl3
+[[thumb_alu_immediate_override]]
+addr = 0x0808135E # screen X extent: Task_Bowl3
+[[thumb_alu_immediate_override]]
+addr = 0x080816B8 # screen X bias: Task_PanelGate_Vertical2
+[[thumb_alu_immediate_override]]
+addr = 0x080816BC # screen X extent: Task_PanelGate_Vertical2
+[[thumb_alu_immediate_override]]
+addr = 0x08081766 # screen X bias: Task_PanelGate_Vertical2
+[[thumb_alu_immediate_override]]
+addr = 0x0808176A # screen X extent: Task_PanelGate_Vertical2
+[[thumb_alu_immediate_override]]
+addr = 0x08082538 # screen X bias: Task_MarbleTrack_Dir
+[[thumb_alu_immediate_override]]
+addr = 0x0808253E # screen X extent: Task_MarbleTrack_Dir
+[[thumb_alu_immediate_override]]
+addr = 0x08082B2E # screen X bias: Task_MarbleTrack_Unk
+[[thumb_alu_immediate_override]]
+addr = 0x08082B34 # screen X extent: Task_MarbleTrack_Unk
+[[thumb_alu_immediate_override]]
+addr = 0x080832D4 # screen X bias: Task_MarbleTrack_Entrance
+[[thumb_alu_immediate_override]]
+addr = 0x080832DA # screen X extent: Task_MarbleTrack_Entrance
+[[thumb_alu_immediate_override]]
+addr = 0x08083E3A # screen X bias: Task_MarbleTrack_Exit
+[[thumb_alu_immediate_override]]
+addr = 0x08083E40 # screen X extent: Task_MarbleTrack_Exit
+[[thumb_alu_immediate_override]]
+addr = 0x08083FEA # screen X bias: Task_ConveyorBeltMvt
+[[thumb_alu_immediate_override]]
+addr = 0x08083FF0 # screen X extent: Task_ConveyorBeltMvt
+[[thumb_alu_immediate_override]]
+addr = 0x08084212 # screen X bias: Task_SlowingSnow
+[[thumb_alu_immediate_override]]
+addr = 0x08084218 # screen X extent: Task_SlowingSnow
+[[thumb_alu_immediate_override]]
+addr = 0x08084560 # world X right: Task_WallBumper
+[[thumb_alu_immediate_override]]
+addr = 0x0808456C # world X left: Task_WallBumper
+[[thumb_alu_immediate_override]]
+addr = 0x08084BB4 # screen X bias: Task_TeleportOrb
+[[thumb_alu_immediate_override]]
+addr = 0x08084BBA # screen X extent: Task_TeleportOrb
+[[thumb_alu_immediate_override]]
+addr = 0x080851B4 # screen X bias: Task_Flipper_SmallBlue
+[[thumb_alu_immediate_override]]
+addr = 0x080851B8 # screen X extent: Task_Flipper_SmallBlue
+[[thumb_alu_immediate_override]]
+addr = 0x080854A2 # screen X bias: Task_Flipper_SmallBlue
+[[thumb_alu_immediate_override]]
+addr = 0x080854A6 # screen X extent: Task_Flipper_SmallBlue
+[[thumb_alu_immediate_override]]
+addr = 0x08085D2C # screen X bias: Task_RidingCarousel
+[[thumb_alu_immediate_override]]
+addr = 0x08085D30 # screen X extent: Task_RidingCarousel
+[[thumb_alu_immediate_override]]
+addr = 0x0808624C # screen X bias: Task_RidingCarousel
+[[thumb_alu_immediate_override]]
+addr = 0x08086250 # screen X extent: Task_RidingCarousel
+[[thumb_alu_immediate_override]]
+addr = 0x08086516 # screen X bias: Task_ExitCarousel
+[[thumb_alu_immediate_override]]
+addr = 0x0808651A # screen X extent: Task_ExitCarousel
+[[thumb_alu_immediate_override]]
+addr = 0x080867DC # screen X bias: Task_HookRail_Type1
+[[thumb_alu_immediate_override]]
+addr = 0x080867E2 # screen X extent: Task_HookRail_Type1
+[[thumb_alu_immediate_override]]
+addr = 0x08086950 # screen X bias: Task_HookRail_Type1_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086956 # screen X extent: Task_HookRail_Type1_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086CE4 # screen X bias: Task_HookRail_Type0_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086CEA # screen X extent: Task_HookRail_Type0_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086E4C # screen X bias: Task_HookRail_Type0_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086E50 # screen X extent: Task_HookRail_Type0_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086F9A # screen X bias: Task_HookRail_Type0_2
+[[thumb_alu_immediate_override]]
+addr = 0x08086F9E # screen X extent: Task_HookRail_Type0_2
+[[thumb_alu_immediate_override]]
+addr = 0x08087254 # screen X bias: Task_HookRail_Type2
+[[thumb_alu_immediate_override]]
+addr = 0x0808725A # screen X extent: Task_HookRail_Type2
+[[thumb_alu_immediate_override]]
+addr = 0x080877E4 # screen X bias: CreateEntity_SwingingHook
+[[thumb_alu_immediate_override]]
+addr = 0x080877E8 # screen X extent: CreateEntity_SwingingHook
+[[thumb_alu_immediate_override]]
+addr = 0x08088258 # screen X bias: Task_SwingingHook
+[[thumb_alu_immediate_override]]
+addr = 0x0808825C # screen X extent: Task_SwingingHook
+[[thumb_alu_immediate_override]]
+addr = 0x08088346 # screen X bias: Task_SwingingHook
+[[thumb_alu_immediate_override]]
+addr = 0x0808834A # screen X extent: Task_SwingingHook
+[[thumb_alu_immediate_override]]
+addr = 0x080884AC # screen X bias: Task_SecurityGateMain
+[[thumb_alu_immediate_override]]
+addr = 0x080884B0 # screen X extent: Task_SecurityGateMain
+[[thumb_alu_immediate_override]]
+addr = 0x08088C9A # screen X bias: Task_SwingRope
+[[thumb_alu_immediate_override]]
+addr = 0x08088CA0 # screen X extent: Task_SwingRope
+[[thumb_alu_immediate_override]]
+addr = 0x08089140 # screen X bias: CreateEntity_SteamExhaust
+[[thumb_alu_immediate_override]]
+addr = 0x08089144 # screen X extent: CreateEntity_SteamExhaust
+[[thumb_alu_immediate_override]]
+addr = 0x08089A44 # screen X bias: CreateEntity_CraneClaw
+[[thumb_alu_immediate_override]]
+addr = 0x08089A48 # screen X extent: CreateEntity_CraneClaw
+[[thumb_alu_immediate_override]]
+addr = 0x08089C0A # screen X bias: Task_CraneClawMain
+[[thumb_alu_immediate_override]]
+addr = 0x08089C0E # screen X extent: Task_CraneClawMain
+[[thumb_alu_immediate_override]]
+addr = 0x08089E06 # screen X bias: Task_CraneClaw2
+[[thumb_alu_immediate_override]]
+addr = 0x08089E0A # screen X extent: Task_CraneClaw2
+[[thumb_alu_immediate_override]]
+addr = 0x0808A036 # screen X bias: Task_CraneClaw3
+[[thumb_alu_immediate_override]]
+addr = 0x0808A03A # screen X extent: Task_CraneClaw3
+[[thumb_alu_immediate_override]]
+addr = 0x0808A134 # screen X bias: Task_CraneClaw3
+[[thumb_alu_immediate_override]]
+addr = 0x0808A138 # screen X extent: Task_CraneClaw3
+[[thumb_alu_immediate_override]]
+addr = 0x0808A29E # screen X bias: Task_CraneClaw4
+[[thumb_alu_immediate_override]]
+addr = 0x0808A2A2 # screen X extent: Task_CraneClaw4
+[[thumb_alu_immediate_override]]
+addr = 0x0808A3E6 # screen X bias: Task_CraneClaw5
+[[thumb_alu_immediate_override]]
+addr = 0x0808A3EA # screen X extent: Task_CraneClaw5
+[[thumb_alu_immediate_override]]
+addr = 0x0808A562 # screen X bias: Task_CraneClaw6
+[[thumb_alu_immediate_override]]
+addr = 0x0808A566 # screen X extent: Task_CraneClaw6
+[[thumb_alu_immediate_override]]
+addr = 0x0808A8B0 # screen X bias: Task_CraneClaw8
+[[thumb_alu_immediate_override]]
+addr = 0x0808A8B4 # screen X extent: Task_CraneClaw8
+[[thumb_alu_immediate_override]]
+addr = 0x0808AAC0 # screen X bias: Task_LiftMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808AAC4 # screen X extent: Task_LiftMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808ABFE # screen X bias: Task_LiftMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808AC02 # screen X extent: Task_LiftMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808AE92 # screen X bias: Task_Lift3
+[[thumb_alu_immediate_override]]
+addr = 0x0808AE96 # screen X extent: Task_Lift3
+[[thumb_alu_immediate_override]]
+addr = 0x0808B246 # screen X bias: TaskDestructor_CraneClaw
+[[thumb_alu_immediate_override]]
+addr = 0x0808B24A # screen X extent: TaskDestructor_CraneClaw
+[[thumb_alu_immediate_override]]
+addr = 0x0808B44A # screen X bias: Task_MovingSpringMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808B44E # screen X extent: Task_MovingSpringMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808BCCC # screen X bias: CreateEntity_IronBall
+[[thumb_alu_immediate_override]]
+addr = 0x0808BCD0 # screen X extent: CreateEntity_IronBall
+[[thumb_alu_immediate_override]]
+addr = 0x0808C3F8 # screen X bias: Task_HangBar
+[[thumb_alu_immediate_override]]
+addr = 0x0808C3FE # screen X extent: Task_HangBar
+[[thumb_alu_immediate_override]]
+addr = 0x0808C914 # screen X bias: CreateEntity_SkatingStone
+[[thumb_alu_immediate_override]]
+addr = 0x0808C918 # screen X extent: CreateEntity_SkatingStone
+[[thumb_alu_immediate_override]]
+addr = 0x0808CA0A # screen X bias: Task_SkatingStoneInit
+[[thumb_alu_immediate_override]]
+addr = 0x0808CA0E # screen X extent: Task_SkatingStoneInit
+[[thumb_alu_immediate_override]]
+addr = 0x0808E04A # screen X bias: Task_Platform085
+[[thumb_alu_immediate_override]]
+addr = 0x0808E04E # screen X extent: Task_Platform085
+[[thumb_alu_immediate_override]]
+addr = 0x0808E41E # screen X bias: CreateEntity_Platform089
+[[thumb_alu_immediate_override]]
+addr = 0x0808E422 # screen X extent: CreateEntity_Platform089
+[[thumb_alu_immediate_override]]
+addr = 0x0808E692 # screen X bias: Task_Platform089
+[[thumb_alu_immediate_override]]
+addr = 0x0808E696 # screen X extent: Task_Platform089
+[[thumb_alu_immediate_override]]
+addr = 0x0808EF32 # screen X bias: sub_808EC84
+[[thumb_alu_immediate_override]]
+addr = 0x0808EF36 # screen X extent: sub_808EC84
+[[thumb_alu_immediate_override]]
+addr = 0x0808EFFC # screen X bias: sub_808EC84
+[[thumb_alu_immediate_override]]
+addr = 0x0808F002 # screen X extent: sub_808EC84
+[[thumb_alu_immediate_override]]
+addr = 0x0808FA5E # screen X bias: Task_FerrisWheel
+[[thumb_alu_immediate_override]]
+addr = 0x0808FA62 # screen X extent: Task_FerrisWheel
+[[thumb_alu_immediate_override]]
+addr = 0x0808FCA2 # world X right: Task_BoulderSpawnerMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808FCAE # world X left: Task_BoulderSpawnerMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808FD86 # screen X bias: Task_FerrisWheel
+[[thumb_alu_immediate_override]]
+addr = 0x0808FD8A # screen X extent: Task_FerrisWheel
+[[thumb_alu_immediate_override]]
+addr = 0x0808FDA4 # screen X bias: Task_FerrisWheel
+[[thumb_alu_immediate_override]]
+addr = 0x0808FDA8 # screen X extent: Task_FerrisWheel
+[[thumb_alu_immediate_override]]
+addr = 0x0808FF22 # screen X bias: Task_BoulderSpawnerMain
+[[thumb_alu_immediate_override]]
+addr = 0x0808FF26 # screen X extent: Task_BoulderSpawnerMain
+[[thumb_alu_immediate_override]]
+addr = 0x080909DE # screen X bias: Task_SpikedBarrel
+[[thumb_alu_immediate_override]]
+addr = 0x080909E2 # screen X extent: Task_SpikedBarrel
+[[thumb_alu_immediate_override]]
+addr = 0x08090CD4 # screen X bias: Task_SpikedBarrel
+[[thumb_alu_immediate_override]]
+addr = 0x08090CD8 # screen X extent: Task_SpikedBarrel
+[[thumb_alu_immediate_override]]
+addr = 0x08090E78 # screen X bias: CreateEntity_AirBubbles
+[[thumb_alu_immediate_override]]
+addr = 0x08090E7C # screen X extent: CreateEntity_AirBubbles
+[[thumb_alu_immediate_override]]
+addr = 0x08091170 # screen X bias: Task_BubbleContainingAir
+[[thumb_alu_immediate_override]]
+addr = 0x08091174 # screen X extent: Task_BubbleContainingAir
+[[thumb_alu_immediate_override]]
+addr = 0x0809134C # screen X bias: Task_BubbleContainingAir
+[[thumb_alu_immediate_override]]
+addr = 0x08091350 # screen X extent: Task_BubbleContainingAir
+[[thumb_alu_immediate_override]]
+addr = 0x0809172C # screen X bias: CreateEntity_IceBlock
+[[thumb_alu_immediate_override]]
+addr = 0x08091730 # screen X extent: CreateEntity_IceBlock
+[[thumb_alu_immediate_override]]
+addr = 0x0809209C # screen X bias: sub_8091E88
+[[thumb_alu_immediate_override]]
+addr = 0x080920A2 # screen X extent: sub_8091E88
+[[thumb_alu_immediate_override]]
+addr = 0x080922AA # screen X bias: Task_Interactable096
+[[thumb_alu_immediate_override]]
+addr = 0x080922AE # screen X extent: Task_Interactable096
+[[thumb_alu_immediate_override]]
+addr = 0x080925D2 # screen X bias: Task_Interactable097
+[[thumb_alu_immediate_override]]
+addr = 0x080925D6 # screen X extent: Task_Interactable097
+[[thumb_alu_immediate_override]]
+addr = 0x08092E54 # screen X bias: Task_80929A0
+[[thumb_alu_immediate_override]]
+addr = 0x08092E58 # screen X extent: Task_80929A0
+[[thumb_alu_immediate_override]]
+addr = 0x0809317A # screen X bias: Task_ConveyorBeltObject
+[[thumb_alu_immediate_override]]
+addr = 0x0809317E # screen X extent: Task_ConveyorBeltObject
+[[thumb_alu_immediate_override]]
+addr = 0x08093256 # screen X bias: CreateEntity_SpecialSpring
+[[thumb_alu_immediate_override]]
+addr = 0x0809325A # screen X extent: CreateEntity_SpecialSpring
+[[thumb_alu_immediate_override]]
+addr = 0x08093552 # screen X bias: Task_TransitionSpStage
+[[thumb_alu_immediate_override]]
+addr = 0x08093556 # screen X extent: Task_TransitionSpStage
+[[thumb_alu_immediate_override]]
+addr = 0x080937A8 # screen X bias: CreateEntity_Propeller
+[[thumb_alu_immediate_override]]
+addr = 0x080937AC # screen X extent: CreateEntity_Propeller
+[[thumb_alu_immediate_override]]
+addr = 0x080939C0 # screen X bias: Task_SmallFallBlockMain
+[[thumb_alu_immediate_override]]
+addr = 0x080939C4 # screen X extent: Task_SmallFallBlockMain
+[[thumb_alu_immediate_override]]
+addr = 0x08093B96 # screen X bias: Task_SmallFallBlock1
+[[thumb_alu_immediate_override]]
+addr = 0x08093B9A # screen X extent: Task_SmallFallBlock1
+[[thumb_alu_immediate_override]]
+addr = 0x08093CC2 # screen X bias: Task_SmallFallBlock1
+[[thumb_alu_immediate_override]]
+addr = 0x08093CC8 # screen X extent: Task_SmallFallBlock1
+[[thumb_alu_immediate_override]]
+addr = 0x0809466E # screen X bias: Task_Track
+[[thumb_alu_immediate_override]]
+addr = 0x08094674 # screen X extent: Task_Track
+[[thumb_alu_immediate_override]]
+addr = 0x08094C82 # screen X bias: Task_Interactable107
+[[thumb_alu_immediate_override]]
+addr = 0x08094C88 # screen X extent: Task_Interactable107
+[[thumb_alu_immediate_override]]
+addr = 0x08094E1E # screen X bias: Task_Interactable107
+[[thumb_alu_immediate_override]]
+addr = 0x08094E22 # screen X extent: Task_Interactable107
+[[thumb_alu_immediate_override]]
+addr = 0x08094EAA # screen X bias: Task_Interactable107
+[[thumb_alu_immediate_override]]
+addr = 0x08094EAE # screen X extent: Task_Interactable107
+[[thumb_alu_immediate_override]]
+addr = 0x0809533C # screen X bias: sub_8095224
+[[thumb_alu_immediate_override]]
+addr = 0x08095342 # screen X extent: sub_8095224
+[[thumb_alu_immediate_override]]
+addr = 0x080959AC # screen X bias: Task_PipeEntrance
+[[thumb_alu_immediate_override]]
+addr = 0x080959B2 # screen X extent: Task_PipeEntrance
+[[thumb_alu_immediate_override]]
+addr = 0x0809620A # screen X bias: CreateEntity_PipeExit
+[[thumb_alu_immediate_override]]
+addr = 0x0809620E # screen X extent: CreateEntity_PipeExit
+[[thumb_alu_immediate_override]]
+addr = 0x080967D2 # screen X bias: Task_8096724
+[[thumb_alu_immediate_override]]
+addr = 0x080967D6 # screen X extent: Task_8096724
+[[thumb_alu_immediate_override]]
+addr = 0x080969E8 # screen X bias: Task_TrackAirCorner
+[[thumb_alu_immediate_override]]
+addr = 0x080969EE # screen X extent: Task_TrackAirCorner
