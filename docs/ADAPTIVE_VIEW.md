@@ -2,7 +2,7 @@
 
 The game-owned mod appears in recomp-ui's Mods tab. Enable Adaptive Widescreen
 and choose **Fit to screen**. Fit follows the drawable aspect ratio, from the
-native 240x160 view up to 896 pixels wide. Fixed 16:9, 21:9, 32:9 and 50:9
+expanded 208-pixel height up to 1165 pixels wide. Fixed 16:9, 21:9, 32:9 and 50:9
 choices remain available. Menus, transitions and unsupported video modes use
 the native view.
 
@@ -31,6 +31,15 @@ All three USA configurations use general recompiler discovery, without
 transplanting Europe function seeds. The BIOS is recompiled and dispatched.
 ROMs and BIOS images are private inputs and are never packaged.
 
+Widescreen always uses a 208-pixel logical height. The original 160-pixel
+view gains 12 pixels above and 36 below, revealing more of upcoming drops.
+Near the top or bottom of a stage, that extra space shifts inside the authored
+map. Fit recalculates width from the window aspect at this height; fixed
+presets keep their selected aspect. The HUD stays attached to the visible
+edges, and attributed sprites and rings render in the added rows. Wrapped
+background scenery extends its edge sampling vertically. There is no separate
+vertical setting. Disabling Adaptive Widescreen restores the original view.
+
 ## Validation scope
 
 The owner requested surface QA and deferred deeper gameplay QA to humans.
@@ -49,8 +58,10 @@ item collection and enemy defeat remain intact.
 
 The exact ROM operands are listed in `src/entity_view_sites.inc`, together with
 their original opcodes. Some bounds use a doubled immediate; their preload
-buffer rounds outward by at most one pixel at odd widths. Vertical bounds are
-preserved, including SA3's reused X/Y constant. An unused SA2 particle API with
+buffer rounds outward by at most one pixel at odd widths. The native entity
+manager retains its 128-pixel vertical preload apron, which covers the added
+rows. Drawing and ring-region bounds include the new vertical margins; SA3's
+shared platform bounds are guarded separately. An unused SA2 particle API with
 no callers is excluded; no discovery seeds are added for the mod.
 
 Build the portable guard/rescan tests with `cmake -S tests -B build-entity-tests`,
@@ -64,3 +75,9 @@ their exact build hashes are retained with the private validation evidence.
 Broad gameplay QA at extreme aspects remains human-deferred. These bounds do
 not promise that every scripted encounter, boss arena or timed object behaves
 ideally when visible earlier than on the original screen.
+
+The fixed vertical framing is checked by the portable `sonic_view` test.
+`tools/verify_vertical_view.py --rom <private-ROM>` verifies its exact drawing
+operands; add `--usa` for Sonic Advance 1 USA. These checks extend the focused
+window, margin-content and HUD checks, while broader gameplay QA remains
+human-deferred.

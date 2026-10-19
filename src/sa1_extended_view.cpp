@@ -1,4 +1,4 @@
-// sa1_extended_view.cpp — adaptive widescreen for Sonic Advance (Europe).
+// sa1_extended_view.cpp â€” adaptive widescreen for Sonic Advance (Europe).
 //
 // Everything here is read-only presentation except the opt-in cull widening,
 // and all of it is derived from the SAT-R decomp (third_party/sa2, sa1 target)
@@ -21,9 +21,9 @@
 // the rings manager to [-8, 248] over camera regions [camX>>8, camX+240)
 // (Task_RingsMgrMain). Those limits are widened by exactly the margins. OAM X
 // is 9 bits, so a wide view cannot be decoded from OAM alone; instead every
-// OamMalloc slot is attributed from its caller (LR) at allocation time —
+// OamMalloc slot is attributed from its caller (LR) at allocation time â€”
 // DisplaySprite (anchor = the sprite's own computed x), the two rings copy
-// sites (anchor = the ring's world x held in R10/R9), or the stage HUD — and
+// sites (anchor = the ring's world x held in R10/R9), or the stage HUD â€” and
 // ProcessOamBuffers' own order walk maps slots to hardware OAM indices. The
 // PPU then receives each entry's true X, verified against live OAM.
 //
@@ -52,6 +52,9 @@
 #include "runtime_bus_bridge.h"
 #include "entity_view.h"
 #include "stage_view.h"
+#include "sonic_view.h"
+#include "view_config.h"
+#include "vertical_view.h"
 
 extern "C" unsigned g_ws_extra_left;
 extern "C" unsigned g_ws_extra_right;
@@ -129,6 +132,7 @@ unsigned g_extra_left = 0;
 unsigned g_extra_right = 0;
 unsigned g_background_left = 0;
 bool g_ready = false;
+unsigned g_top = 12, g_bottom = 36;
 
 struct Layer {
     enum Kind : std::uint8_t { None, LevelMap, Wrapped, Failed } kind = None;
@@ -149,9 +153,10 @@ int g_matched = 0, g_compared = 0;
 
 // OAM attribution.
 enum class SlotKind : std::uint8_t { None, Sprite, Ring, Hud };
-struct Slot { SlotKind kind = SlotKind::None; int anchor = 0; };
+struct Slot { SlotKind kind = SlotKind::None; int anchor = 0, anchor_y = 0; };
 std::array<Slot, 128> g_slots{};
-int g_display_anchor = 0;
+int g_display_anchor = 0, g_display_anchor_y = 0;
+bool g_display_hud = false;
 bool g_display_valid = false;
 bool g_hud_call = false;
 
@@ -159,7 +164,7 @@ struct HwObj {
     bool valid = false;
     bool hud = false;
     std::uint16_t a0 = 0, a1 = 0, a2 = 0;
-    int x = 0;
+    int x = 0, y = 0;
 };
 std::array<HwObj, 128> g_pending{};
 std::array<HwObj, 128> g_pending_prev{};
@@ -172,6 +177,9 @@ int (*g_prev_obj_attr_x)(int, std::uint16_t, std::uint16_t, std::uint16_t, int*)
 int (*g_prev_bg_x)(int, int, int, int*) = nullptr;
 RuntimeThumbAluImmediateOverride g_prev_imm = nullptr;
 RuntimeBusReadOverride g_prev_read = nullptr;
+int (*g_prev_obj_y)(int, std::uint16_t, std::uint16_t, std::uint16_t, int*) = nullptr;
+int (*g_prev_bg_xy)(int, int, int, int*, int*) = nullptr;
+unsigned g_prev_bg_xy_layers = 0;
 bool g_installed = false;
 
 bool trace_enabled() {
@@ -343,8 +351,32 @@ int obj_attr_x(int index, std::uint16_t a0, std::uint16_t a1, std::uint16_t a2, 
     return g_prev_obj_attr_x ? g_prev_obj_attr_x(index, a0, a1, a2, out_x) : 0;
 }
 
+int obj_attr_y(int index, std::uint16_t a0, std::uint16_t a1, std::uint16_t a2, int* out) {
+    if (g_ready && out && index >= 0 && index < 128) {
+        const auto& e = g_hw[index];
+        if (e.valid && e.a0 == a0 && e.a1 == a1 && e.a2 == a2) {
+            *out = e.hud ? sonic_view::hud_y(a0 & 255, g_top) : e.y;
+            return 1;
+        }
+    }
+    return g_prev_obj_y ? g_prev_obj_y(index, a0, a1, a2, out) : 0;
+}
+int bg_xy(int bg, int x, int y, int* sx, int* sy) {
+    if (g_ready && bg >= 0 && bg < 4 && g_layers[bg].kind == Layer::Wrapped &&
+        (y < 0 || y >= 160) && sx && sy) {
+        *sx = x; *sy = std::clamp(y, 0, 159);
+        // XY remapping replaces the PPU's X-only hook. Keep the established
+        // centered panorama/reflection origin in these extra rows as well.
+        const int action = bg_x_provider(bg, x + int(g_extra_left), *sy, sx);
+        return action < 0 ? action : 1;
+    }
+    return g_prev_bg_xy && (g_prev_bg_xy_layers & (1u << bg))
+        ? g_prev_bg_xy(bg, x, y, sx, sy) : 0;
+}
+
 // ---- guest-side widening -----------------------------------------------------
 int immediate_override(std::uint32_t pc, std::uint32_t original, std::uint32_t* out) {
+    if (g_enabled && out && vertical_view::immediate(pc, original, g_top, g_bottom, out)) return 1;
     if (g_enabled && out && (g_extra_left | g_extra_right)) {
         const std::uint32_t l = g_extra_left, r = g_extra_right;
         if (entity_view::immediate(pc, original, l, r, out)) return 1;
@@ -362,6 +394,7 @@ int immediate_override(std::uint32_t pc, std::uint32_t original, std::uint32_t* 
 
 int read_override(std::uint32_t pc, std::uint32_t address, std::uint32_t width,
                   std::uint32_t original, std::uint32_t* out) {
+    if (g_enabled && vertical_view::camera_read(pc, address, width, original, g_top, out)) return 1;
     if (g_enabled && entity_view::rescan_read(pc, address, width, out)) return 1;
     if (g_enabled && out && width == 2u && address == kCamera && g_extra_left != 0 &&
         (pc == kRingRegionStartLoad[0] || pc == kRingRegionStartLoad[1])) {
@@ -395,6 +428,16 @@ int on_display_sprite(std::uint32_t, int, ArmCpuState* cpu) {
     } else {
         x -= offset_x;
     }
+    int y = static_cast<std::int16_t>(rd16(*bus, s + 0x18u));
+    if (flags & kSpriteGlobalOffset) y -= static_cast<std::int16_t>(rd16(*bus, kSpriteOffset + 2));
+    int height = rd16(*bus, dims + 6u);
+    const int offset_y = static_cast<std::int16_t>(rd16(*bus, dims + 10u));
+    if (flags & 0x20u) { if (flags & 0x40u) { y -= height / 2; height *= 2; } }
+    else if (flags & 0x800u) y -= height - offset_y;
+    else y -= offset_y;
+    g_display_anchor_y = y + height / 2;
+    const auto lr = cpu->R[14] & ~1u;
+    g_display_hud = lr >= kHudText && lr <= kStageUi2End;
     g_display_anchor = x + width / 2;
     g_display_valid = true;
     return 0;
@@ -414,10 +457,12 @@ int on_oam_malloc(std::uint32_t, int, ArmCpuState* cpu) {
     const std::uint32_t lr = cpu->R[14] & ~1u;
     Slot s{};
     if (lr > kDisplaySprite && lr <= kDisplaySpriteEnd) {
-        if (g_display_valid) s = {SlotKind::Sprite, g_display_anchor};
+        if (g_display_valid) s = {g_display_hud ? SlotKind::Hud : SlotKind::Sprite, g_display_anchor, g_display_anchor_y};
     } else if (lr == kRingCopyMagnetLr || lr == kRingCopyLr) {
         const int rx = static_cast<std::int16_t>(lr == kRingCopyMagnetLr ? cpu->R[10] : cpu->R[9]);
-        s = {SlotKind::Ring, rx - static_cast<std::int16_t>(rd16(*bus, kCamera))};
+        const int ry = lr == kRingCopyMagnetLr ? static_cast<int>(cpu->R[7]) >> 16 : static_cast<std::int16_t>(cpu->R[7]);
+        s = {SlotKind::Ring, rx - static_cast<std::int16_t>(rd16(*bus, kCamera)),
+             ry - static_cast<std::int16_t>(rd16(*bus, kCamera + 2))};
     } else if (lr > kHudText && lr <= kHudTextEnd) {
         if (g_hud_call) s = {SlotKind::Hud, 0};
     }
@@ -469,6 +514,7 @@ int on_process_oam(std::uint32_t, int, ArmCpuState*) {
         o.hud = s.kind == SlotKind::Hud;
         const int raw = o.a1 & 0x1FF;
         o.x = s.anchor + (((raw - s.anchor) + 256) & 0x1FF) - 256;
+        o.y = sonic_view::unwrap_y(o.a0 & 255, s.anchor_y);
         g_pending[hw] = o;
     }
     g_slots.fill(Slot{});
@@ -493,6 +539,12 @@ void install_providers() {
         g_prev_bg_x = gba::g_ws_bg_x_provider;
         gba::g_ws_bg_x_provider = bg_x_provider;
     }
+    g_prev_obj_y = gba::g_ws_obj_attr_y_provider;
+    gba::g_ws_obj_attr_y_provider = obj_attr_y;
+    g_prev_bg_xy = gba::g_ws_bg_xy_provider;
+    g_prev_bg_xy_layers = gba::g_ws_bg_xy_provider_layers;
+    gba::g_ws_bg_xy_provider = bg_xy;
+    gba::g_ws_bg_xy_provider_layers |= 0xFu;
     gba::g_ws_bg_x_provider_layers |= 0xFu;
     if (g_runtime_thumb_alu_imm_override != immediate_override) {
         g_prev_imm = g_runtime_thumb_alu_imm_override;
@@ -552,6 +604,11 @@ void reset_extended_view() {
         if (gba::g_ws_tilemap_provider == tile_provider) gba::g_ws_tilemap_provider = g_prev_tilemap;
         if (gba::g_ws_obj_attr_x_provider == obj_attr_x) gba::g_ws_obj_attr_x_provider = g_prev_obj_attr_x;
         if (gba::g_ws_bg_x_provider == bg_x_provider) gba::g_ws_bg_x_provider = g_prev_bg_x;
+        if (gba::g_ws_obj_attr_y_provider == obj_attr_y) gba::g_ws_obj_attr_y_provider = g_prev_obj_y;
+        if (gba::g_ws_bg_xy_provider == bg_xy) {
+            gba::g_ws_bg_xy_provider = g_prev_bg_xy;
+            gba::g_ws_bg_xy_provider_layers = g_prev_bg_xy_layers;
+        }
         if (g_runtime_thumb_alu_imm_override == immediate_override) g_runtime_thumb_alu_imm_override = g_prev_imm;
         if (g_runtime_bus_read_override == read_override) g_runtime_bus_read_override = g_prev_read;
         gba::g_ws_authored_margin_layers = 0;
@@ -562,13 +619,18 @@ void reset_extended_view() {
     gba_mod_set_view_width(0);
 }
 
+void view_geometry(gbarecomp::ViewGeometry* view, int w, int h) {
+    sonic_view::geometry(view, w, h, g_enabled);
+}
+
 void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
     if (!g_enabled || !frame) return;
     g_extra_left = frame->extra_left;
     g_extra_right = frame->extra_right;
     g_background_left = frame->extra_left;
     gba::g_ws_native_view_left = -1;
-    if (frame->extra_left == 0 && frame->extra_right == 0) {
+    if (frame->extra_left == 0 && frame->extra_right == 0 &&
+        frame->extra_top == 0 && frame->extra_bottom == 0) {
         entity_view::update(0, 0, frame->frame_count);
         g_ready = false;
         return;
@@ -619,6 +681,10 @@ void update_extended_view(const gbarecomp::ExtendedViewFrameInfo* frame) {
             g_extra_right = anchored.right;
         }
     }
+    g_top = ready ? sonic_view::top(static_cast<std::int16_t>(rd16(*bus, kCamera + 2)), rd16(*bus, coll + 0x1Eu)) : 12;
+    g_bottom = sonic_view::extra_y - g_top;
+    if (auto* ppu = gbarecomp::active_ppu(); ppu && ppu->render_height() == sonic_view::height)
+        ppu->set_view_margins(frame->extra_left, frame->extra_right, g_top, g_bottom);
     entity_view::update(g_extra_left, g_extra_right, frame->frame_count);
     g_bg3_span = bg3_panorama_width(g_level, io16(io, 0x0Eu));
     const bool was_ready = g_ready;

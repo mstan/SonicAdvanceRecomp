@@ -70,6 +70,8 @@ int main(int argc, char** argv) {
     // Adaptive widescreen is owned by the Mods package; the view follows the
     // window's aspect up to sa1::kMaxViewWidth.
     opts.mod_owns_adaptive_view = true;
+    opts.view_geometry = &sa1::view_geometry;
+    opts.max_resize_view_height = 208;
     opts.max_view_width = sa1::kMaxViewWidth;
     opts.max_resize_view_width = sa1::kMaxViewWidth;
     opts.resize_driven_view = true;

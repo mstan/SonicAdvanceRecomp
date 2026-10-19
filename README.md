@@ -38,7 +38,7 @@ See the [Mods guide](docs/MODS.md) for the launcher controls.
 
 | Feature | Behavior |
 |---|---|
-| Adaptive widescreen | Fits window/fullscreen changes, up to 896 logical pixels wide |
+| Adaptive widescreen | Fits window/fullscreen changes, 208 logical pixels tall, up to 1165 pixels wide |
 | Native margin content | Stage terrain, sprites, rings and HUD placement follow the expanded view |
 | Entity lifecycle | Native spawn strips, removal bounds and resize/rewind rescans follow the view |
 | recomp-ui | ROM/BIOS verification, own cover art, Mods, display and control settings |

@@ -1088,3 +1088,25 @@ addr = 0x08096ACE # screen X extent: Task_TrackAirCorner
 addr = 0x08096CE0 # screen X bias: Task_Interactable113
 [[thumb_alu_immediate_override]]
 addr = 0x08096CE6 # screen X extent: Task_Interactable113
+
+# Integral 208-line widescreen: exact vertical drawing operands.
+[[thumb_alu_immediate_override]]
+addr = 0x0800424C # vertical top; original opcode 0x2800
+[[thumb_alu_immediate_override]]
+addr = 0x08004254 # vertical bottom; original opcode 0x2BA0
+[[thumb_alu_immediate_override]]
+addr = 0x08008370 # vertical bottom; original opcode 0x30A0
+[[thumb_alu_immediate_override]]
+addr = 0x08008418 # vertical top; original opcode 0x2800
+[[thumb_alu_immediate_override]]
+addr = 0x0800841E # vertical bottom; original opcode 0x28A0
+[[thumb_alu_immediate_override]]
+addr = 0x08008576 # vertical bottom; original opcode 0x30A0
+[[thumb_alu_immediate_override]]
+addr = 0x080085AE # vertical bottom; original opcode 0x30A0
+[[thumb_alu_immediate_override]]
+addr = 0x08008630 # vertical top; original opcode 0x2800
+[[thumb_alu_immediate_override]]
+addr = 0x08008636 # vertical bottom; original opcode 0x28A0
+[[thumb_alu_immediate_override]]
+addr = 0x08008734 # vertical bottom; original opcode 0x30A0
