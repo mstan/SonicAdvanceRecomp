@@ -26,7 +26,7 @@ def main():
     shutil.copytree(ROOT/'mods/preloaded',stage/'mods')
     shutil.copytree(ROOT/'docs',stage/'docs')
     shutil.copytree(ROOT/'recomp/launcher',stage/'recomp/launcher')
-    for file in ('README.md','LICENSE','baserom.md'):
+    for file in ('README.md','LICENSE', 'PERMISSIONS.md','baserom.md'):
         shutil.copy2(ROOT/file,stage/file)
     config='game-usa.toml' if META['title']==1 and a.variant=='usa' else 'game.toml'
     shutil.copy2(ROOT/config,stage/config)

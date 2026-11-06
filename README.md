@@ -138,6 +138,16 @@ ctest --test-dir build-tests --output-on-failure
 
 ## Credits and license
 
+For this project's code covered by the [PolyForm Noncommercial License](LICENSE),
+[PERMISSIONS.md](PERMISSIONS.md) grants standing permission for voluntary
+donations, sponsorships, and advertising revenue, including support for broader
+development initiatives. Payment must not buy access to the software, games
+built with it, or their updates, features, or game content, including early access.
+
+Matthew Stanley has authority from the relevant copyright holders to grant
+these permissions for the project's PolyForm-covered code. Third-party
+components and code explicitly licensed under other terms retain those terms.
+
 Split from [the original family implementation](https://github.com/mstan/SonicAdvanceRecomp/commit/7e71df90e995f2bcb0eda2815983c043f0d5a251),
 retaining its Git history and reviewed renderer/entity code. ROM/decomp resources
 provide address and layout facts; native game behavior comes from the user's ROM.
