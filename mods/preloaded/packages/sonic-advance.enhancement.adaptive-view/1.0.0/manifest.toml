@@ -21,7 +21,7 @@ id = "adaptive-view"
 name = "Adaptive Widescreen (Experimental)"
 description = "Expand stages to 208 pixels tall, normally adding 12 pixels above and 36 below. Fit follows the window up to about 50:9. Terrain, rings, sprites and the HUD follow the expanded view; enemy and item bounds include horizontal resize and rewind rescans."
 group = "Display"
-default_enabled = false
+default_enabled = true
 
 [[option]]
 feature = "adaptive-view"

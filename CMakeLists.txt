@@ -39,14 +39,8 @@ endif()
 add_subdirectory("${GBARECOMP_ROOT}" gbarecomp_build EXCLUDE_FROM_ALL)
 set(GBA_GAME_GENERATED_ROOT "${SA1_GENERATED_DEFAULT}" CACHE PATH
     "Generated native corpus (may point at an independent qualification build)")
-if(EXISTS "${GBA_GAME_GENERATED_ROOT}/recompiled.cpp")
-    message(FATAL_ERROR
-        "Stale monolithic generated/recompiled.cpp found. "
-        "Run tools/regen.ps1 with the current gbarecomp before building.")
-endif()
-file(GLOB GAME_GENERATED_SOURCES CONFIGURE_DEPENDS
-    "${GBA_GAME_GENERATED_ROOT}/*.c"
-    "${GBA_GAME_GENERATED_ROOT}/*.cpp")
+gbarecomp_collect_generated_sources(GAME_GENERATED_SOURCES
+    DIRECTORY "${GBA_GAME_GENERATED_ROOT}")
 
 add_executable(SonicAdvanceRecomp
     src/main.cpp
@@ -70,13 +64,7 @@ target_include_directories(SonicAdvanceRecomp PRIVATE
     "${GBARECOMP_ROOT}/src/runtime"
     "${GBARECOMP_ROOT}/src/debug")
 
-target_link_libraries(SonicAdvanceRecomp PRIVATE
-    "-Wl,--start-group"
-    gbarecomp_runtime
-    gbarecomp_debug
-    gbarecomp_gba
-    gbarecomp_armv4t
-    "-Wl,--end-group")
+gbarecomp_target_runtime(SonicAdvanceRecomp)
 
 target_compile_definitions(SonicAdvanceRecomp PRIVATE
     GBARECOMP_DEFAULT_DEBUG_PORT=19895
@@ -134,8 +122,4 @@ if(EXISTS "${SA1_PRELOADED_MODS}/packages")
         COMMENT "Preloading the Sonic Advance mod catalog")
 endif()
 
-if(MSVC)
-    target_link_options(SonicAdvanceRecomp PRIVATE /STACK:16777216)
-elseif(MINGW OR WIN32)
-    target_link_options(SonicAdvanceRecomp PRIVATE -Wl,--stack,16777216)
-endif()
+gbarecomp_target_link_host_stack(SonicAdvanceRecomp PRIVATE 16777216)
