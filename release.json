@@ -5,5 +5,28 @@
   "repository": "mstan/SonicAdvanceRecomp",
   "version": "0.1.0",
   "package": "sonic-advance.enhancement.adaptive-view",
-  "rom_sha1": "eb00f101af23d728075ac2117e27ecd8a4b4c3e9"
+  "default_variant": "europe",
+  "variants": {
+    "europe": {
+      "rom_sha1": "eb00f101af23d728075ac2117e27ecd8a4b4c3e9",
+      "config": "game.toml",
+      "generated": "generated/europe",
+      "config_overlays": [
+        "symbols/ASOP_symbols.toml"
+      ],
+      "symbols": "symbols/imported_symbols.tsv",
+      "data_symbols": "symbols/imported_data_symbols.tsv",
+      "cmake": {
+        "SA1_USA_ROM": "OFF"
+      }
+    },
+    "usa": {
+      "rom_sha1": "d842afa7dd1e84de08addb94a51506f1bcafd551",
+      "config": "game-usa.toml",
+      "generated": "generated/usa",
+      "cmake": {
+        "SA1_USA_ROM": "ON"
+      }
+    }
+  }
 }
