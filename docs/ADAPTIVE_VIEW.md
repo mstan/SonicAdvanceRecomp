@@ -64,20 +64,12 @@ rows. Drawing and ring-region bounds include the new vertical margins; SA3's
 shared platform bounds are guarded separately. An unused SA2 particle API with
 no callers is excluded; no discovery seeds are added for the mod.
 
-Build the portable guard/rescan tests with `cmake -S tests -B build-entity-tests`,
-then build that directory and run CTest there. `tools/verify_entity_view.py`
-checks a private matching ROM against every listed opcode and hook declaration,
-and executes representative original Thumb bounds using the compiled test
-probe's actual override values. Those development checks require Unicorn;
-the production game has no such dependency. Live task/visibility checks and
-their exact build hashes are retained with the private validation evidence.
+The title-owned opcode declarations and portable hook tests document these
+bounds. Runtime presentation and input capture use the shared engine services.
 
 Broad gameplay QA at extreme aspects remains human-deferred. These bounds do
 not promise that every scripted encounter, boss arena or timed object behaves
 ideally when visible earlier than on the original screen.
 
-The fixed vertical framing is checked by the portable `sonic_view` test.
-`tools/verify_vertical_view.py --rom <private-ROM>` verifies its exact drawing
-operands; add `--usa` for Sonic Advance 1 USA. These checks extend the focused
-window, margin-content and HUD checks, while broader gameplay QA remains
-human-deferred.
+The title-owned portable `sonic_view` test covers fixed vertical framing.
+Broader scripted encounters and extreme-aspect gameplay remain unqualified.
