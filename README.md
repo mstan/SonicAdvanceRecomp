@@ -84,57 +84,38 @@ Further widescreen edge cases may remain; see [adaptive view details](docs/ADAPT
 Use **Shift+F1-F9** to save a state and **F1-F9** to load one.
 Controls and hotkeys can be remapped in recomp-ui.
 
-## Build Windows and Linux
+## Building from source
 
-Initialize the pinned engine and UI, including their nested submodules:
+Initialize the pinned engine, front end and their nested dependencies:
 
 ```sh
-git clone --recurse-submodules git@github.com:mstan/SonicAdvanceRecomp.git
+git clone --recurse-submodules https://github.com/mstan/SonicAdvanceRecomp.git
 cd SonicAdvanceRecomp
 ```
 
-Windows requires Python 3, CMake, Ninja, Git, and MSYS2 MinGW64 with GCC,
-SDL2 and OpenGL development libraries at `C:/msys64/mingw64`:
-
-```powershell
-tools/build-windows.ps1 --rom C:/private/SonicAdvanceRecomp.gba --bios C:/private/gba_bios.bin --package
-```
-
-Linux requires Python 3.10+, GCC/G++, CMake, Ninja, SDL2 and OpenGL headers
-(`sudo apt install build-essential cmake ninja-build libsdl2-dev libgl1-mesa-dev python3`).
-The AppImage built on Ubuntu 24.04 targets Ubuntu 24.04 or newer x86_64 hosts:
+Use Python 3.11+, CMake, Ninja, a C++20 compiler and SDL2/OpenGL development
+libraries. Windows builds use the MSYS2 MinGW64 toolchain. The engine's shared
+entry point validates the original inputs and pins, then generates guest code
+inside the build tree and builds the title:
 
 ```sh
-bash tools/build-linux.sh --rom /private/SonicAdvanceRecomp.gba --bios /private/gba_bios.bin --package
+python gbarecomp/tools/consumer_build.py --project-root . --rom <original.gba> --bios <gba_bios.bin> --build-dir build --profile quick --jobs 2
 ```
 
-The scripts verify input hashes and pinned engine/UI commits, build the
-recompiler, regenerate guest and BIOS sources, then compile with at most four
-jobs and reduced priority. `--engine`, `--ui`, `--producer`, `--build-dir`,
-`--skip-regen` and `--jobs 1..4` support local worktrees. They never edit the
-game configuration or publish a release. Output lands under `release-stage/`:
-Windows ZIP; Linux AppImage and directory tarball. Packaging verifies the own
-catalog/artwork and excludes private inputs. AppImage tooling downloads are
-SHA-256 pinned. Generated game/BIOS C++ stays private and untracked.
+Supply the supported original ROM listed in `baserom.md` or the title config.
+The original file remains unchanged. The engine selects its native execution
+and rendering paths by default; LLE is a separate named engine build.
 
-Europe remains the default SA1 build and retains its decomp symbol overlay and
-renderer. Add `--usa` to either build script for the separate USA build. Each
-variant has its own build directory, ROM selection and cartridge save.
-The pinned SAT-R decomp supplies Europe symbol facts only; its source is never
-linked. USA uses independent discovery and ROM-bound presentation hooks.
-
-Windows settings, mods and saves live beside the executable. The AppImage uses
-`${XDG_DATA_HOME:-~/.local/share}/SonicAdvanceRecomp` as its writable title home;
-`SONICADVANCERECOMP_HOME` overrides it. Upgrades refresh the shipped mod catalog
-while preserving user settings and installed mods.
-
-Portable entity regression checks need no ROM:
+To create a distributable from the default branch, use the shared release
+build and packager:
 
 ```sh
-cmake -S tests -B build-tests
-cmake --build build-tests --parallel 4
-ctest --test-dir build-tests --output-on-failure
+python gbarecomp/tools/consumer_build.py --project-root . --rom <original.gba> --bios <gba_bios.bin> --build-dir build-release --profile release --package --jobs 2
 ```
+
+Packaging checks the release profile and stages the shared runtime, front end,
+licenses and title-owned data described by `release.json`. Original inputs,
+ROM-derived source, saves, caches and local paths stay out of the package.
 
 ## Credits and license
 
