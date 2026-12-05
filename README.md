@@ -24,13 +24,13 @@ Sonic Advance. The other games have their own private repositories:
 1. Extract the Windows ZIP, or make the Linux AppImage executable and open it.
 2. Select your own matching Sonic Advance ROM and retail GBA BIOS in recomp-ui.
    See [supported ROMs and BIOS](baserom.md) for exact hashes.
-3. Open **Mods > Display > Adaptive Widescreen** and enable it. Set
+3. **Mods > Display > Adaptive Widescreen** is enabled by default with
    **Aspect ratio > Fit to screen**. Fixed widescreen presets are also available.
 4. Configure your controller or keyboard in **Controls**, then choose **Play**.
 
 Each download includes this game's cover art, the shared recomp-ui launcher,
 and its own Mods catalog. ROMs, BIOS images and saves are never included.
-The enhancement is optional; private owner review copies have Fit pre-enabled.
+The enhancement is optional; turn it off in **Mods** for the original view.
 
 See the [Mods guide](docs/MODS.md) for the launcher controls.
 
