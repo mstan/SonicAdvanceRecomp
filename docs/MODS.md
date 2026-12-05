@@ -1,8 +1,8 @@
 # Mods
 
-Open **Mods** in the recomp-ui launcher. Under **Display**, enable
-**Adaptive Widescreen (Experimental)**, then choose **Aspect ratio → Fit to
-screen**. The view follows window and fullscreen aspect changes. You can also
+Open **Mods** in the recomp-ui launcher. Under **Display**, **Adaptive
+Widescreen (Experimental)** is enabled by default with **Aspect ratio → Fit
+to screen**. The view follows window and fullscreen aspect changes. You can also
 choose a fixed widescreen preset. Native terrain and entity bounds widen with
 the view, and the HUD remains anchored. Menus and unsupported modes can stay
 native. Detailed behavior and remaining human QA limits: [adaptive view](ADAPTIVE_VIEW.md).

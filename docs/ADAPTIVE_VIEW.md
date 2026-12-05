@@ -1,7 +1,7 @@
 # Sonic Advance adaptive view
 
-The game-owned mod appears in recomp-ui's Mods tab. Enable Adaptive Widescreen
-and choose **Fit to screen**. Fit follows the drawable aspect ratio, from the
+The game-owned mod appears in recomp-ui's Mods tab. Adaptive Widescreen is
+enabled by default with **Fit to screen**. Fit follows the drawable aspect ratio, from the
 expanded 208-pixel height up to 1165 pixels wide. Fixed 16:9, 21:9, 32:9 and 50:9
 choices remain available. Menus, transitions and unsupported video modes use
 the native view.
