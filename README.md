@@ -1,139 +1,86 @@
 # Sonic Advance Recompiled
 
-A standalone native PC recompilation of **Sonic Advance**, built with
-[gbarecomp](https://github.com/mstan/gbarecomp) and
-[recomp-ui](https://github.com/mstan/recomp-ui). Adaptive widescreen reveals
-real stage content at the original pixel scale and follows your window with
-**Fit to screen**. Enemies and items activate throughout the expanded view.
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been fully tested from start to finish.
+>
+> Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
 
-**Status: functioning WIP.** This is suitable for continued playtesting;
-comprehensive gameplay QA is still outstanding.
+See the next stretch of Neo Green Hill before you reach it. The stage expands with your window, with rings, enemies and terrain visible beyond the original screen.
 
-![Sonic Advance running in adaptive widescreen](docs/screenshots/widescreen.png)
+| At the shoreline | Running along the pier |
+|:---:|:---:|
+| ![At the shoreline](docs/screenshots/shore.png) | ![Running along the pier](docs/screenshots/pier.png) |
 
-![Sonic Advance items and terrain in the widescreen margins](docs/screenshots/widescreen-items.png)
-
-These are actual captures of this recompilation. This repository builds only
-Sonic Advance. The other games have their own private repositories:
-[Sonic Advance](https://github.com/mstan/SonicAdvanceRecomp),
-[Sonic Advance 2](https://github.com/mstan/SonicAdvance2Recomp), and
-[Sonic Advance 3](https://github.com/mstan/SonicAdvance3Recomp).
-
-## Getting started
-
-1. Extract the Windows ZIP, or make the Linux AppImage executable and open it.
-2. Select your own matching Sonic Advance ROM and retail GBA BIOS in recomp-ui.
-   See [supported ROMs and BIOS](baserom.md) for exact hashes.
-3. **Mods > Display > Adaptive Widescreen** is enabled by default with
-   **Aspect ratio > Fit to screen**. Fixed widescreen presets are also available.
-4. Configure your controller or keyboard in **Controls**, then choose **Play**.
-
-Each download includes this game's cover art, the shared recomp-ui launcher,
-and its own Mods catalog. ROMs, BIOS images and saves are never included.
-The enhancement is optional; turn it off in **Mods** for the original view.
-
-See the [Mods guide](docs/MODS.md) for the launcher controls.
+| Down the slope | Ultrawide view |
+|:---:|:---:|
+| ![Down the slope](docs/screenshots/slope.png) | ![Ultrawide view](docs/screenshots/ultrawide.png) |
 
 ## Features
 
-| Feature | Behavior |
-|---|---|
-| Adaptive widescreen | Fits window/fullscreen changes, 208 logical pixels tall, up to 1165 pixels wide |
-| Native margin content | Stage terrain, sprites, rings and HUD placement follow the expanded view |
-| Entity lifecycle | Native spawn strips, removal bounds and resize/rewind rescans follow the view |
-| recomp-ui | ROM/BIOS verification, own cover art, Mods, display and control settings |
-| Save states and rewind | Shared rb-engine integration; cartridge saves stay title-specific |
-| Native execution | Statically recompiled game and real BIOS; focused tests report zero interpreter misses |
+| Available | Feature | What it adds |
+|:---:|---|---|
+| ☑ | **Adaptive widescreen** | **Fit to screen** follows the window. Choose a fixed aspect or switch the mod off for the original view. |
+| ☑ | **Wider play area** | Items and enemies activate across the wider stage. Menus and transitions can keep their original framing. |
+| ☑ | **Save states and rewind** | Retry a jump or return to a saved moment. |
 
-Menus, transitions and unsupported video modes can retain the original view.
-See [adaptive view details and QA limits](docs/ADAPTIVE_VIEW.md). Focused native
-coverage and margin checks have passed; wider gameplay QA is deferred to humans.
+## Getting started
 
-## Validation and remaining work
+Build from source with your own game image. Use Git, Python 3.11 or later, CMake, Ninja and MinGW-w64 GCC/G++ on Windows. Install SDL2 and OpenGL development libraries and use a C++20 compiler. After cloning, run **one** of the two Python commands. Use `build_europe.py` for Europe or `build_usa.py` for the US.
 
-Windows and Linux builds, strict native boots with the real recompiled BIOS,
-adaptive aspect changes and focused margin checks have passed. Sonic Advance's
-stage-edge anchoring and ordinary rings have also received owner playtesting.
-The latest stage-start background regression was replayed on USA; a fresh
-Europe visual pass remains outstanding.
-
-Still unvalidated or incomplete:
-
-- Full playthroughs with every character, alternate route and exit. Stage-entry
-  and cheat/warp coverage establish native execution, rather than complete
-  validation of collision, checkpoints, death/retry, bosses or progression.
-- Complete special/bonus-stage, scripted encounter, transition and extreme-aspect
-  presentation checks. Menus and unsupported modes can retain the native view;
-  views wider than an authored stage use the native fallback. The Moon retains
-  its looping presentation.
-- End-to-end save-state/rewind and netplay testing across every stage and aspect,
-  and broad controller, Linux distribution and graphics-driver testing.
-
-Only the Europe and USA ROMs listed in [baserom.md](baserom.md) are supported.
-Further widescreen edge cases may remain; see [adaptive view details](docs/ADAPTIVE_VIEW.md).
-
-## Controls
-
-| GBA control | Keyboard |
-|---|---|
-| D-Pad | Arrow keys |
-| A / B | X / Z |
-| Start / Select | Enter / Right Shift |
-| L / R | C / V |
-
-Use **Shift+F1-F9** to save a state and **F1-F9** to load one.
-Controls and hotkeys can be remapped in recomp-ui.
-
-## Building from source
-
-Initialize the pinned engine, front end and their nested dependencies:
+Clone with submodules, then replace the example paths with your own.
 
 ```sh
 git clone --recurse-submodules https://github.com/mstan/SonicAdvanceRecomp.git
 cd SonicAdvanceRecomp
 ```
 
-Use Python 3.11+, CMake, Ninja, a C++20 compiler and SDL2/OpenGL development
-libraries. Windows builds use the MSYS2 MinGW64 toolchain. The engine's shared
-entry point validates the original inputs and pins, then generates guest code
-inside the build tree and builds the title:
+For Europe, run
 
 ```sh
-python gbarecomp/tools/consumer_build.py --project-root . --rom <original.gba> --bios <gba_bios.bin> --build-dir build --profile quick --jobs 2
+python build_europe.py "../europe.gba" "../gba_bios.bin"
 ```
 
-Supply the supported original ROM listed in `baserom.md` or the title config.
-The original file remains unchanged. The engine selects its native execution
-and rendering paths by default; LLE is a separate named engine build.
-
-To create a distributable from the default branch, use the shared release
-build and packager:
+For the US, run
 
 ```sh
-python gbarecomp/tools/consumer_build.py --project-root . --rom <original.gba> --bios <gba_bios.bin> --build-dir build-release --profile release --package --jobs 2
+python build_usa.py "../usa.gba" "../gba_bios.bin"
 ```
 
-Packaging checks the release profile and stages the shared runtime, front end,
-licenses and title-owned data described by `release.json`. Original inputs,
-ROM-derived source, saves, caches and local paths stay out of the package.
+Open **SonicAdvanceRecomp**, select your matching ROM and BIOS, then choose **Play**.
 
-## Credits and license
+### Which ROM?
 
-For this project's code covered by the [PolyForm Noncommercial License](LICENSE),
-[PERMISSIONS.md](PERMISSIONS.md) grants standing permission for voluntary
-donations, sponsorships, and advertising revenue, including support for broader
-development initiatives. Payment must not buy access to the software, games
-built with it, or their updates, features, or game content, including early access.
+Europe (ASOP) or USA (ASOE), revision 0, plus a 16 KiB retail GBA BIOS. Check the [supported image hashes](baserom.md).
 
-Matthew Stanley has authority from the relevant copyright holders to grant
-these permissions for the project's PolyForm-covered code. Third-party
-components and code explicitly licensed under other terms retain those terms.
+## Controls
 
-Split from [the original family implementation](https://github.com/mstan/SonicAdvanceRecomp/commit/7e71df90e995f2bcb0eda2815983c043f0d5a251),
-retaining its Git history and reviewed renderer/entity code. ROM/decomp resources
-provide address and layout facts; native game behavior comes from the user's ROM.
-[Cover art source](recomp/launcher/README.md).
+Use the arrow keys to move, **X / Z** for A / B, **C / V** for L / R and **Enter / Right Shift** for Start / Select. Change bindings in **Controls**. **Shift+F1–F9** saves a state and **F1–F9** loads one.
 
-PolyForm Noncommercial 1.0.0; see [LICENSE](LICENSE). Third-party components
-retain their own licenses. This unofficial project is not affiliated with SEGA
-or Sonic Team. Game names, characters and artwork belong to their owners.
+## Reporting problems
+
+[Open an issue](https://github.com/mstan/SonicAdvanceRecomp/issues) with the commit you built, operating system, active mods and steps to reproduce the problem. Include where you were in the game, what you expected and what happened. Please leave game images and firmware out of attachments.
+
+<details>
+<summary>Build details and references</summary>
+
+See the [Mods guide](docs/MODS.md), [adaptive view notes](docs/ADAPTIVE_VIEW.md) and [cover art credits](recomp/launcher/README.md).
+
+</details>
+
+## License
+
+The [PolyForm Noncommercial License](LICENSE) covers this project’s code. [Additional permissions](PERMISSIONS.md) allow voluntary donations, sponsorships and advertising. Payment must never buy access to the software, games, updates, features, content or early access.
+
+Third-party components retain their own licenses. Game images and game data belong to their respective rights holders and are excluded from the source distribution. This unofficial project is independent of SEGA and Sonic Team.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
